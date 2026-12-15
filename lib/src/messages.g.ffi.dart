@@ -39,44 +39,24 @@ extension type AppInstallInfoHostApiSetup._(objc.ObjCObject object$)
 
   /// alloc
   static AppInstallInfoHostApiSetup alloc() {
-    final $ret = _objc_msgSend_151sglz(
-      _class_AppInstallInfoHostApiSetup,
-      _sel_alloc,
-    );
-    return AppInstallInfoHostApiSetup.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    final $ret = _objc_msgSend_151sglz(_class_AppInstallInfoHostApiSetup, _sel_alloc);
+    return AppInstallInfoHostApiSetup.fromPointer($ret, retain: false, release: true);
   }
 
   /// allocWithZone:
-  static AppInstallInfoHostApiSetup allocWithZone(
-    ffi.Pointer<objc.NSZone> zone,
-  ) {
+  static AppInstallInfoHostApiSetup allocWithZone(ffi.Pointer<objc.NSZone> zone) {
     final $ret = _objc_msgSend_1cwp428(
       _class_AppInstallInfoHostApiSetup,
       _sel_allocWithZone_,
       zone,
     );
-    return AppInstallInfoHostApiSetup.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    return AppInstallInfoHostApiSetup.fromPointer($ret, retain: false, release: true);
   }
 
   /// new
   static AppInstallInfoHostApiSetup new$() {
-    final $ret = _objc_msgSend_151sglz(
-      _class_AppInstallInfoHostApiSetup,
-      _sel_new,
-    );
-    return AppInstallInfoHostApiSetup.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    final $ret = _objc_msgSend_151sglz(_class_AppInstallInfoHostApiSetup, _sel_new);
+    return AppInstallInfoHostApiSetup.fromPointer($ret, retain: false, release: true);
   }
 
   /// Returns the engine key <code>instance</code> was registered with, or <code>Int64.min</code> if unknown.
@@ -108,11 +88,7 @@ extension type AppInstallInfoHostApiSetup._(objc.ObjCObject object$)
     );
     return $ret.address == 0
         ? null
-        : AppInstallInfoHostApiSetup.fromPointer(
-            $ret,
-            retain: true,
-            release: true,
-          );
+        : AppInstallInfoHostApiSetup.fromPointer($ret, retain: true, release: true);
   }
 
   /// Returns a new instance of AppInstallInfoHostApiSetup constructed with the default `new` method.
@@ -129,9 +105,7 @@ extension AppInstallInfoHostApiSetup$Methods on AppInstallInfoHostApiSetup {
       _sel_getInstallInfoWithWrappedError_,
       _$$ref$1.pointer,
     );
-    return $ret.address == 0
-        ? null
-        : objc.NSData.fromPointer($ret, retain: true, release: true);
+    return $ret.address == 0 ? null : objc.NSData.fromPointer($ret, retain: true, release: true);
   }
 
   /// init
@@ -142,15 +116,8 @@ extension AppInstallInfoHostApiSetup$Methods on AppInstallInfoHostApiSetup {
       iOS: (false, (2, 0, 0)),
       macOS: (false, (10, 0, 0)),
     );
-    final $ret = _objc_msgSend_151sglz(
-      _$$ref.retainAndReturnPointer(),
-      _sel_init,
-    );
-    return AppInstallInfoHostApiSetup.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.retainAndReturnPointer(), _sel_init);
+    return AppInstallInfoHostApiSetup.fromPointer($ret, retain: false, release: true);
   }
 }
 
@@ -174,37 +141,18 @@ extension type MessagesNumberWrapper._(objc.ObjCObject object$)
   /// Returns whether [obj] is an instance of [MessagesNumberWrapper].
   static bool isA(objc.ObjCObject? obj) => obj == null
       ? false
-      : _objc_msgSend_19nvye5(
-          obj.ref.pointer,
-          _sel_isKindOfClass_,
-          _class_MessagesNumberWrapper,
-        );
+      : _objc_msgSend_19nvye5(obj.ref.pointer, _sel_isKindOfClass_, _class_MessagesNumberWrapper);
 
   /// alloc
   static MessagesNumberWrapper alloc() {
-    final $ret = _objc_msgSend_151sglz(
-      _class_MessagesNumberWrapper,
-      _sel_alloc,
-    );
-    return MessagesNumberWrapper.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    final $ret = _objc_msgSend_151sglz(_class_MessagesNumberWrapper, _sel_alloc);
+    return MessagesNumberWrapper.fromPointer($ret, retain: false, release: true);
   }
 
   /// allocWithZone:
   static MessagesNumberWrapper allocWithZone(ffi.Pointer<objc.NSZone> zone) {
-    final $ret = _objc_msgSend_1cwp428(
-      _class_MessagesNumberWrapper,
-      _sel_allocWithZone_,
-      zone,
-    );
-    return MessagesNumberWrapper.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    final $ret = _objc_msgSend_1cwp428(_class_MessagesNumberWrapper, _sel_allocWithZone_, zone);
+    return MessagesNumberWrapper.fromPointer($ret, retain: false, release: true);
   }
 }
 
@@ -212,11 +160,7 @@ extension MessagesNumberWrapper$Methods on MessagesNumberWrapper {
   /// copyWithZone:
   objc.ObjCObject copyWithZone$1(ffi.Pointer<objc.NSZone> zone) {
     final _$$ref = object$.ref;
-    final $ret = _objc_msgSend_1cwp428(
-      _$$ref.pointer,
-      _sel_copyWithZone_,
-      zone,
-    );
+    final $ret = _objc_msgSend_1cwp428(_$$ref.pointer, _sel_copyWithZone_, zone);
     return objc.ObjCObject($ret, retain: false, release: true);
   }
 
@@ -227,10 +171,7 @@ extension MessagesNumberWrapper$Methods on MessagesNumberWrapper {
   }
 
   /// initWithNumber:type:
-  MessagesNumberWrapper initWithNumber(
-    objc.NSNumber number, {
-    required int type,
-  }) {
+  MessagesNumberWrapper initWithNumber(objc.NSNumber number, {required int type}) {
     final _$$ref = object$.ref;
     final _$$ref$1 = number.ref;
     final $ret = _objc_msgSend_9slupp(
@@ -239,22 +180,14 @@ extension MessagesNumberWrapper$Methods on MessagesNumberWrapper {
       _$$ref$1.pointer,
       type,
     );
-    return MessagesNumberWrapper.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    return MessagesNumberWrapper.fromPointer($ret, retain: false, release: true);
   }
 
   /// isEqual:
   bool isEqual(objc.ObjCObject? object) {
     final _$$ref = object$.ref;
     final _$$ref$1 = object?.ref;
-    return _objc_msgSend_19nvye5(
-      _$$ref.pointer,
-      _sel_isEqual_,
-      _$$ref$1?.pointer ?? ffi.nullptr,
-    );
+    return _objc_msgSend_19nvye5(_$$ref.pointer, _sel_isEqual_, _$$ref$1?.pointer ?? ffi.nullptr);
   }
 
   /// number
@@ -312,44 +245,24 @@ extension type MessagesPigeonInternalNull._(objc.ObjCObject object$)
 
   /// alloc
   static MessagesPigeonInternalNull alloc() {
-    final $ret = _objc_msgSend_151sglz(
-      _class_MessagesPigeonInternalNull,
-      _sel_alloc,
-    );
-    return MessagesPigeonInternalNull.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    final $ret = _objc_msgSend_151sglz(_class_MessagesPigeonInternalNull, _sel_alloc);
+    return MessagesPigeonInternalNull.fromPointer($ret, retain: false, release: true);
   }
 
   /// allocWithZone:
-  static MessagesPigeonInternalNull allocWithZone(
-    ffi.Pointer<objc.NSZone> zone,
-  ) {
+  static MessagesPigeonInternalNull allocWithZone(ffi.Pointer<objc.NSZone> zone) {
     final $ret = _objc_msgSend_1cwp428(
       _class_MessagesPigeonInternalNull,
       _sel_allocWithZone_,
       zone,
     );
-    return MessagesPigeonInternalNull.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    return MessagesPigeonInternalNull.fromPointer($ret, retain: false, release: true);
   }
 
   /// new
   static MessagesPigeonInternalNull new$() {
-    final $ret = _objc_msgSend_151sglz(
-      _class_MessagesPigeonInternalNull,
-      _sel_new,
-    );
-    return MessagesPigeonInternalNull.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    final $ret = _objc_msgSend_151sglz(_class_MessagesPigeonInternalNull, _sel_new);
+    return MessagesPigeonInternalNull.fromPointer($ret, retain: false, release: true);
   }
 
   /// Returns a new instance of MessagesPigeonInternalNull constructed with the default `new` method.
@@ -365,15 +278,8 @@ extension MessagesPigeonInternalNull$Methods on MessagesPigeonInternalNull {
       iOS: (false, (2, 0, 0)),
       macOS: (false, (10, 0, 0)),
     );
-    final $ret = _objc_msgSend_151sglz(
-      _$$ref.retainAndReturnPointer(),
-      _sel_init,
-    );
-    return MessagesPigeonInternalNull.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.retainAndReturnPointer(), _sel_init);
+    return MessagesPigeonInternalNull.fromPointer($ret, retain: false, release: true);
   }
 }
 
@@ -397,37 +303,18 @@ extension type MessagesPigeonTypedData._(objc.ObjCObject object$)
   /// Returns whether [obj] is an instance of [MessagesPigeonTypedData].
   static bool isA(objc.ObjCObject? obj) => obj == null
       ? false
-      : _objc_msgSend_19nvye5(
-          obj.ref.pointer,
-          _sel_isKindOfClass_,
-          _class_MessagesPigeonTypedData,
-        );
+      : _objc_msgSend_19nvye5(obj.ref.pointer, _sel_isKindOfClass_, _class_MessagesPigeonTypedData);
 
   /// alloc
   static MessagesPigeonTypedData alloc() {
-    final $ret = _objc_msgSend_151sglz(
-      _class_MessagesPigeonTypedData,
-      _sel_alloc,
-    );
-    return MessagesPigeonTypedData.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    final $ret = _objc_msgSend_151sglz(_class_MessagesPigeonTypedData, _sel_alloc);
+    return MessagesPigeonTypedData.fromPointer($ret, retain: false, release: true);
   }
 
   /// allocWithZone:
   static MessagesPigeonTypedData allocWithZone(ffi.Pointer<objc.NSZone> zone) {
-    final $ret = _objc_msgSend_1cwp428(
-      _class_MessagesPigeonTypedData,
-      _sel_allocWithZone_,
-      zone,
-    );
-    return MessagesPigeonTypedData.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    final $ret = _objc_msgSend_1cwp428(_class_MessagesPigeonTypedData, _sel_allocWithZone_, zone);
+    return MessagesPigeonTypedData.fromPointer($ret, retain: false, release: true);
   }
 }
 
@@ -449,11 +336,7 @@ extension MessagesPigeonTypedData$Methods on MessagesPigeonTypedData {
       _$$ref$1.pointer,
       type,
     );
-    return MessagesPigeonTypedData.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    return MessagesPigeonTypedData.fromPointer($ret, retain: false, release: true);
   }
 
   /// type
@@ -483,37 +366,18 @@ extension type NativeInstallInfoBridge._(objc.ObjCObject object$)
   /// Returns whether [obj] is an instance of [NativeInstallInfoBridge].
   static bool isA(objc.ObjCObject? obj) => obj == null
       ? false
-      : _objc_msgSend_19nvye5(
-          obj.ref.pointer,
-          _sel_isKindOfClass_,
-          _class_NativeInstallInfoBridge,
-        );
+      : _objc_msgSend_19nvye5(obj.ref.pointer, _sel_isKindOfClass_, _class_NativeInstallInfoBridge);
 
   /// alloc
   static NativeInstallInfoBridge alloc() {
-    final $ret = _objc_msgSend_151sglz(
-      _class_NativeInstallInfoBridge,
-      _sel_alloc,
-    );
-    return NativeInstallInfoBridge.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    final $ret = _objc_msgSend_151sglz(_class_NativeInstallInfoBridge, _sel_alloc);
+    return NativeInstallInfoBridge.fromPointer($ret, retain: false, release: true);
   }
 
   /// allocWithZone:
   static NativeInstallInfoBridge allocWithZone(ffi.Pointer<objc.NSZone> zone) {
-    final $ret = _objc_msgSend_1cwp428(
-      _class_NativeInstallInfoBridge,
-      _sel_allocWithZone_,
-      zone,
-    );
-    return NativeInstallInfoBridge.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    final $ret = _objc_msgSend_1cwp428(_class_NativeInstallInfoBridge, _sel_allocWithZone_, zone);
+    return NativeInstallInfoBridge.fromPointer($ret, retain: false, release: true);
   }
 }
 
@@ -535,11 +399,7 @@ extension NativeInstallInfoBridge$Methods on NativeInstallInfoBridge {
       installSource.value,
       _$$ref$1?.pointer ?? ffi.nullptr,
     );
-    return NativeInstallInfoBridge.fromPointer(
-      $ret,
-      retain: false,
-      release: true,
-    );
+    return NativeInstallInfoBridge.fromPointer($ret, retain: false, release: true);
   }
 
   /// installDateEpochMs
@@ -558,13 +418,8 @@ extension NativeInstallInfoBridge$Methods on NativeInstallInfoBridge {
   /// installerPackageName
   objc.NSString? get installerPackageName {
     final _$$ref = object$.ref;
-    final $ret = _objc_msgSend_151sglz(
-      _$$ref.pointer,
-      _sel_installerPackageName,
-    );
-    return $ret.address == 0
-        ? null
-        : objc.NSString.fromPointer($ret, retain: true, release: true);
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_installerPackageName);
+    return $ret.address == 0 ? null : objc.NSString.fromPointer($ret, retain: true, release: true);
   }
 
   /// lastUpdateDateEpochMs
@@ -599,11 +454,7 @@ extension NativeInstallInfoBridge$Methods on NativeInstallInfoBridge {
   /// setLastUpdateDateEpochMs:
   set lastUpdateDateEpochMs(int value) {
     final _$$ref = object$.ref;
-    _objc_msgSend_17gvxvj(
-      _$$ref.pointer,
-      _sel_setLastUpdateDateEpochMs_,
-      value,
-    );
+    _objc_msgSend_17gvxvj(_$$ref.pointer, _sel_setLastUpdateDateEpochMs_, value);
   }
 }
 
@@ -638,8 +489,7 @@ enum NativeInstallSource {
 }
 
 /// Error class for passing custom error details to Dart side.
-extension type PigeonError._(objc.ObjCObject object$)
-    implements objc.ObjCObject, objc.NSObject {
+extension type PigeonError._(objc.ObjCObject object$) implements objc.ObjCObject, objc.NSObject {
   /// Constructs a [PigeonError] that points to the same underlying object as [other].
   PigeonError.as(objc.ObjCObject other) : object$ = other {
     assert(isA(object$));
@@ -657,11 +507,7 @@ extension type PigeonError._(objc.ObjCObject object$)
   /// Returns whether [obj] is an instance of [PigeonError].
   static bool isA(objc.ObjCObject? obj) => obj == null
       ? false
-      : _objc_msgSend_19nvye5(
-          obj.ref.pointer,
-          _sel_isKindOfClass_,
-          _class_PigeonError,
-        );
+      : _objc_msgSend_19nvye5(obj.ref.pointer, _sel_isKindOfClass_, _class_PigeonError);
 
   /// alloc
   static PigeonError alloc() {
@@ -671,11 +517,7 @@ extension type PigeonError._(objc.ObjCObject object$)
 
   /// allocWithZone:
   static PigeonError allocWithZone(ffi.Pointer<objc.NSZone> zone) {
-    final $ret = _objc_msgSend_1cwp428(
-      _class_PigeonError,
-      _sel_allocWithZone_,
-      zone,
-    );
+    final $ret = _objc_msgSend_1cwp428(_class_PigeonError, _sel_allocWithZone_, zone);
     return PigeonError.fromPointer($ret, retain: false, release: true);
   }
 
@@ -694,18 +536,14 @@ extension PigeonError$Methods on PigeonError {
   objc.NSString? get code {
     final _$$ref = object$.ref;
     final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_code);
-    return $ret.address == 0
-        ? null
-        : objc.NSString.fromPointer($ret, retain: true, release: true);
+    return $ret.address == 0 ? null : objc.NSString.fromPointer($ret, retain: true, release: true);
   }
 
   /// details
   objc.NSString? get details {
     final _$$ref = object$.ref;
     final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_details);
-    return $ret.address == 0
-        ? null
-        : objc.NSString.fromPointer($ret, retain: true, release: true);
+    return $ret.address == 0 ? null : objc.NSString.fromPointer($ret, retain: true, release: true);
   }
 
   /// init
@@ -716,19 +554,12 @@ extension PigeonError$Methods on PigeonError {
       iOS: (false, (2, 0, 0)),
       macOS: (false, (10, 0, 0)),
     );
-    final $ret = _objc_msgSend_151sglz(
-      _$$ref.retainAndReturnPointer(),
-      _sel_init,
-    );
+    final $ret = _objc_msgSend_151sglz(_$$ref.retainAndReturnPointer(), _sel_init);
     return PigeonError.fromPointer($ret, retain: false, release: true);
   }
 
   /// initWithCode:message:details:
-  PigeonError initWithCode(
-    objc.NSString? code, {
-    objc.NSString? message,
-    objc.NSString? details,
-  }) {
+  PigeonError initWithCode(objc.NSString? code, {objc.NSString? message, objc.NSString? details}) {
     final _$$ref = object$.ref;
     final _$$ref$1 = code?.ref;
     final _$$ref$2 = message?.ref;
@@ -747,42 +578,28 @@ extension PigeonError$Methods on PigeonError {
   objc.NSString? get message {
     final _$$ref = object$.ref;
     final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_message);
-    return $ret.address == 0
-        ? null
-        : objc.NSString.fromPointer($ret, retain: true, release: true);
+    return $ret.address == 0 ? null : objc.NSString.fromPointer($ret, retain: true, release: true);
   }
 
   /// setCode:
   set code(objc.NSString? value) {
     final _$$ref = object$.ref;
     final _$$ref$1 = value?.ref;
-    _objc_msgSend_xtuoz7(
-      _$$ref.pointer,
-      _sel_setCode_,
-      _$$ref$1?.pointer ?? ffi.nullptr,
-    );
+    _objc_msgSend_xtuoz7(_$$ref.pointer, _sel_setCode_, _$$ref$1?.pointer ?? ffi.nullptr);
   }
 
   /// setDetails:
   set details(objc.NSString? value) {
     final _$$ref = object$.ref;
     final _$$ref$1 = value?.ref;
-    _objc_msgSend_xtuoz7(
-      _$$ref.pointer,
-      _sel_setDetails_,
-      _$$ref$1?.pointer ?? ffi.nullptr,
-    );
+    _objc_msgSend_xtuoz7(_$$ref.pointer, _sel_setDetails_, _$$ref$1?.pointer ?? ffi.nullptr);
   }
 
   /// setMessage:
   set message(objc.NSString? value) {
     final _$$ref = object$.ref;
     final _$$ref$1 = value?.ref;
-    _objc_msgSend_xtuoz7(
-      _$$ref.pointer,
-      _sel_setMessage_,
-      _$$ref$1?.pointer ?? ffi.nullptr,
-    );
+    _objc_msgSend_xtuoz7(_$$ref.pointer, _sel_setMessage_, _$$ref$1?.pointer ?? ffi.nullptr);
   }
 }
 
@@ -842,9 +659,7 @@ final _class_NativeInstallInfoBridge = objc.getClass(
 external ffi.Pointer<objc.ObjCObjectImpl> _class_PigeonError_raw;
 final _class_PigeonError = objc.getClass(
   "app_install_info.PigeonError",
-  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
-    _class_PigeonError_raw,
-  ).cast(),
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(_class_PigeonError_raw).cast(),
 );
 final _objc_msgSend_11spmsz = objc.msgSendPointer
     .cast<
@@ -893,11 +708,7 @@ final _objc_msgSend_17gvxvj = objc.msgSendPointer
       >
     >()
     .asFunction<
-      void Function(
-        ffi.Pointer<objc.ObjCObjectImpl>,
-        ffi.Pointer<objc.ObjCSelector>,
-        int,
-      )
+      void Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<objc.ObjCSelector>, int)
     >();
 final _objc_msgSend_19nvye5 = objc.msgSendPointer
     .cast<
@@ -959,33 +770,17 @@ final _objc_msgSend_1cwp428 = objc.msgSendPointer
 final _objc_msgSend_1fp954g = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
-        ffi.Long Function(
-          ffi.Pointer<objc.ObjCObjectImpl>,
-          ffi.Pointer<objc.ObjCSelector>,
-        )
+        ffi.Long Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<objc.ObjCSelector>)
       >
     >()
-    .asFunction<
-      int Function(
-        ffi.Pointer<objc.ObjCObjectImpl>,
-        ffi.Pointer<objc.ObjCSelector>,
-      )
-    >();
+    .asFunction<int Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<objc.ObjCSelector>)>();
 final _objc_msgSend_1hz7y9r = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
-        ffi.Long Function(
-          ffi.Pointer<objc.ObjCObjectImpl>,
-          ffi.Pointer<objc.ObjCSelector>,
-        )
+        ffi.Long Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<objc.ObjCSelector>)
       >
     >()
-    .asFunction<
-      int Function(
-        ffi.Pointer<objc.ObjCObjectImpl>,
-        ffi.Pointer<objc.ObjCSelector>,
-      )
-    >();
+    .asFunction<int Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<objc.ObjCSelector>)>();
 final _objc_msgSend_1oj5o8z = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -1031,11 +826,7 @@ final _objc_msgSend_4sp4xj = objc.msgSendPointer
       >
     >()
     .asFunction<
-      void Function(
-        ffi.Pointer<objc.ObjCObjectImpl>,
-        ffi.Pointer<objc.ObjCSelector>,
-        int,
-      )
+      void Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<objc.ObjCSelector>, int)
     >();
 final _objc_msgSend_6vqy4b = objc.msgSendPointer
     .cast<
@@ -1088,27 +879,15 @@ final _objc_msgSend_ia0b82 = objc.msgSendPointer
       >
     >()
     .asFunction<
-      void Function(
-        ffi.Pointer<objc.ObjCObjectImpl>,
-        ffi.Pointer<objc.ObjCSelector>,
-        int,
-      )
+      void Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<objc.ObjCSelector>, int)
     >();
 final _objc_msgSend_pysgoz = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
-        ffi.Int64 Function(
-          ffi.Pointer<objc.ObjCObjectImpl>,
-          ffi.Pointer<objc.ObjCSelector>,
-        )
+        ffi.Int64 Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<objc.ObjCSelector>)
       >
     >()
-    .asFunction<
-      int Function(
-        ffi.Pointer<objc.ObjCObjectImpl>,
-        ffi.Pointer<objc.ObjCSelector>,
-      )
-    >();
+    .asFunction<int Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<objc.ObjCSelector>)>();
 final _objc_msgSend_xtuoz7 = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -1129,18 +908,10 @@ final _objc_msgSend_xtuoz7 = objc.msgSendPointer
 final _objc_msgSend_xw2lbc = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
-        ffi.UnsignedLong Function(
-          ffi.Pointer<objc.ObjCObjectImpl>,
-          ffi.Pointer<objc.ObjCSelector>,
-        )
+        ffi.UnsignedLong Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<objc.ObjCSelector>)
       >
     >()
-    .asFunction<
-      int Function(
-        ffi.Pointer<objc.ObjCObjectImpl>,
-        ffi.Pointer<objc.ObjCSelector>,
-      )
-    >();
+    .asFunction<int Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<objc.ObjCSelector>)>();
 late final _sel_alloc = objc.registerName("alloc");
 late final _sel_allocWithZone_ = objc.registerName("allocWithZone:");
 late final _sel_code = objc.registerName("code");
@@ -1152,45 +923,32 @@ late final _sel_getInstallInfoWithWrappedError_ = objc.registerName(
 );
 late final _sel_hash = objc.registerName("hash");
 late final _sel_init = objc.registerName("init");
-late final _sel_initWithCode_message_details_ = objc.registerName(
-  "initWithCode:message:details:",
-);
+late final _sel_initWithCode_message_details_ = objc.registerName("initWithCode:message:details:");
 late final _sel_initWithData_type_ = objc.registerName("initWithData:type:");
 late final _sel_initWithInstallDateEpochMs_lastUpdateDateEpochMs_installSource_installerPackageName_ =
     objc.registerName(
       "initWithInstallDateEpochMs:lastUpdateDateEpochMs:installSource:installerPackageName:",
     );
-late final _sel_initWithNumber_type_ = objc.registerName(
-  "initWithNumber:type:",
-);
+late final _sel_initWithNumber_type_ = objc.registerName("initWithNumber:type:");
 late final _sel_installDateEpochMs = objc.registerName("installDateEpochMs");
 late final _sel_installSource = objc.registerName("installSource");
-late final _sel_installerPackageName = objc.registerName(
-  "installerPackageName",
-);
+late final _sel_installerPackageName = objc.registerName("installerPackageName");
 late final _sel_isEqual_ = objc.registerName("isEqual:");
 late final _sel_isKindOfClass_ = objc.registerName("isKindOfClass:");
-late final _sel_lastUpdateDateEpochMs = objc.registerName(
-  "lastUpdateDateEpochMs",
-);
+late final _sel_lastUpdateDateEpochMs = objc.registerName("lastUpdateDateEpochMs");
 late final _sel_message = objc.registerName("message");
 late final _sel_new = objc.registerName("new");
 late final _sel_number = objc.registerName("number");
 late final _sel_pigeonEngineKeyOf_ = objc.registerName("pigeonEngineKeyOf:");
-late final _sel_pigeonResolveInstanceWithEngineId_affinityKey_name_ = objc
-    .registerName("pigeonResolveInstanceWithEngineId:affinityKey:name:");
+late final _sel_pigeonResolveInstanceWithEngineId_affinityKey_name_ = objc.registerName(
+  "pigeonResolveInstanceWithEngineId:affinityKey:name:",
+);
 late final _sel_setCode_ = objc.registerName("setCode:");
 late final _sel_setDetails_ = objc.registerName("setDetails:");
-late final _sel_setInstallDateEpochMs_ = objc.registerName(
-  "setInstallDateEpochMs:",
-);
+late final _sel_setInstallDateEpochMs_ = objc.registerName("setInstallDateEpochMs:");
 late final _sel_setInstallSource_ = objc.registerName("setInstallSource:");
-late final _sel_setInstallerPackageName_ = objc.registerName(
-  "setInstallerPackageName:",
-);
-late final _sel_setLastUpdateDateEpochMs_ = objc.registerName(
-  "setLastUpdateDateEpochMs:",
-);
+late final _sel_setInstallerPackageName_ = objc.registerName("setInstallerPackageName:");
+late final _sel_setLastUpdateDateEpochMs_ = objc.registerName("setLastUpdateDateEpochMs:");
 late final _sel_setMessage_ = objc.registerName("setMessage:");
 late final _sel_setNumber_ = objc.registerName("setNumber:");
 late final _sel_setType_ = objc.registerName("setType:");

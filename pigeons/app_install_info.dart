@@ -4,20 +4,14 @@ import 'package:pigeon/pigeon.dart';
   PigeonOptions(
     input: 'pigeons/app_install_info.dart',
     dartOut: 'lib/src/messages.g.dart',
-    kotlinOut:
-        'android/src/main/kotlin/dev/mveloso/app_install_info/Messages.g.kt',
+    kotlinOut: 'android/src/main/kotlin/dev/mveloso/app_install_info/Messages.g.kt',
     kotlinOptions: KotlinOptions(
       package: 'dev.mveloso.app_install_info',
       useJni: true,
       appDirectory: 'example/',
     ),
-    swiftOut:
-        'darwin/app_install_info/Sources/app_install_info/Messages.g.swift',
-    swiftOptions: SwiftOptions(
-      useFfi: true,
-      ffiModuleName: 'app_install_info',
-      appDirectory: './',
-    ),
+    swiftOut: 'darwin/app_install_info/Sources/app_install_info/Messages.g.swift',
+    swiftOptions: SwiftOptions(useFfi: true, ffiModuleName: 'app_install_info', appDirectory: './'),
   ),
 )
 enum NativeInstallSource {
@@ -51,4 +45,3 @@ class NativeInstallInfo {
 abstract class AppInstallInfoHostApi {
   NativeInstallInfo getInstallInfo();
 }
-

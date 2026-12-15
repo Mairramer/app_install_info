@@ -8,11 +8,7 @@ import 'install_source.dart';
 class AppInstallInfoException implements Exception {
   /// Creates an [AppInstallInfoException] with a machine-readable [code] and
   /// optional [message] / [details].
-  const AppInstallInfoException({
-    required this.code,
-    this.message,
-    this.details,
-  });
+  const AppInstallInfoException({required this.code, this.message, this.details});
 
   /// Error code reported by the host platform or plugin.
   final String code;
@@ -24,8 +20,7 @@ class AppInstallInfoException implements Exception {
   final Object? details;
 
   @override
-  String toString() =>
-      'AppInstallInfoException(code: $code, message: $message, details: $details)';
+  String toString() => 'AppInstallInfoException(code: $code, message: $message, details: $details)';
 }
 
 /// Installation metadata for the running application.
@@ -84,8 +79,7 @@ class AppInstallInfo {
 
   /// Elapsed time since [installDate] relative to [now] (defaults to
   /// `DateTime.now()`).
-  Duration installAge([DateTime? now]) =>
-      (now ?? DateTime.now()).difference(installDate);
+  Duration installAge([DateTime? now]) => (now ?? DateTime.now()).difference(installDate);
 
   /// Whether the app has been updated after its initial installation.
   bool get hasBeenUpdated => lastUpdateDate.isAfter(installDate);
@@ -102,7 +96,9 @@ class AppInstallInfo {
 
   @override
   bool operator ==(Object other) {
-    if (identical(this, other)) return true;
+    if (identical(this, other)) {
+      return true;
+    }
     return other is AppInstallInfo &&
         other.installDate == installDate &&
         other.lastUpdateDate == lastUpdateDate &&
@@ -111,12 +107,7 @@ class AppInstallInfo {
   }
 
   @override
-  int get hashCode => Object.hash(
-    installDate,
-    lastUpdateDate,
-    installSource,
-    installerPackageName,
-  );
+  int get hashCode => Object.hash(installDate, lastUpdateDate, installSource, installerPackageName);
 
   @override
   String toString() =>
@@ -127,4 +118,3 @@ class AppInstallInfo {
       'installerPackageName: $installerPackageName'
       ')';
 }
-

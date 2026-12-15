@@ -33,7 +33,5 @@ enum InstallSource {
 
   /// Whether the app was installed from an official first-party store
   /// ([googlePlay], [appStore], or [macAppStore]).
-  bool get isOfficialStore =>
-      this == googlePlay || this == appStore || this == macAppStore;
+  bool get isOfficialStore => this == googlePlay || this == appStore || this == macAppStore;
 }
-

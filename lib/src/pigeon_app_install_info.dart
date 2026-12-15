@@ -22,7 +22,8 @@ class PigeonAppInstallInfo extends AppInstallInfoPlatform {
       _customHostApi ?? _resolveNativeHostApi();
 
   static AppInstallInfoHostApiForNativeInterop _resolveNativeHostApi() {
-    final api = AppInstallInfoHostApiForNativeInterop.getInstance();
+    final AppInstallInfoHostApiForNativeInterop? api =
+        AppInstallInfoHostApiForNativeInterop.getInstance();
     if (api == null) {
       throw const AppInstallInfoException(
         code: 'unregistered-instance',
@@ -35,7 +36,7 @@ class PigeonAppInstallInfo extends AppInstallInfoPlatform {
   @override
   AppInstallInfo getInstallInfo() {
     try {
-      final native = _hostApi.getInstallInfo();
+      final NativeInstallInfo native = _hostApi.getInstallInfo();
       return AppInstallInfo(
         installDate: DateTime.fromMillisecondsSinceEpoch(native.installDateEpochMs),
         lastUpdateDate: DateTime.fromMillisecondsSinceEpoch(native.lastUpdateDateEpochMs),
@@ -45,16 +46,9 @@ class PigeonAppInstallInfo extends AppInstallInfoPlatform {
     } on AppInstallInfoException {
       rethrow;
     } on PlatformException catch (e) {
-      throw AppInstallInfoException(
-        code: e.code,
-        message: e.message,
-        details: e.details,
-      );
+      throw AppInstallInfoException(code: e.code, message: e.message, details: e.details);
     } on UnsupportedError catch (e) {
-      throw AppInstallInfoException(
-        code: 'unsupported-platform',
-        message: e.message,
-      );
+      throw AppInstallInfoException(code: 'unsupported-platform', message: e.message);
     }
   }
 
@@ -73,4 +67,3 @@ class PigeonAppInstallInfo extends AppInstallInfoPlatform {
     };
   }
 }
-

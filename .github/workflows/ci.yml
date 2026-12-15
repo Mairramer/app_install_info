@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze_and_test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test pigeons example/lib example/test example/integration_test
+
+      - name: Analyze package
+        run: flutter analyze
+
+      - name: Run unit tests
+        run: flutter test
+
+      - name: Run example tests
+        working-directory: example
+        run: flutter test
+
+      - name: Validate pub publish
+        run: dart pub publish --dry-run
+
+  build_android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build Android example APK
+        working-directory: example
+        run: flutter build apk --debug
+
+  build_macos_ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build iOS example (no codesign)
+        working-directory: example
+        run: flutter build ios --debug --no-codesign
+
+      - name: Build macOS example
+        working-directory: example
+        run: flutter build macos --debug
+

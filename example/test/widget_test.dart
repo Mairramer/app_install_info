@@ -5,8 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 class _FakeAppInstallInfoPlatform extends AppInstallInfoPlatform {
   @override
   AppInstallInfo getInstallInfo() => AppInstallInfo(
-    installDate: DateTime.utc(2026, 1, 1),
-    lastUpdateDate: DateTime.utc(2026, 6, 1),
+    installDate: DateTime.utc(2026),
+    lastUpdateDate: DateTime.utc(2026, 6),
     installSource: InstallSource.googlePlay,
     installerPackageName: 'com.android.vending',
   );

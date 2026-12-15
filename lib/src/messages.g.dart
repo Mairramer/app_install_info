@@ -14,9 +14,9 @@ import './messages.g.dart'
     as pigeon_native;
 
 Object? _extractReplyValueOrThrow(
-    List<Object?>? replyList,
-    String channelName, {
-    required bool isNullValid,
+  List<Object?>? replyList,
+  String channelName, {
+  required bool isNullValid,
 }) {
   if (replyList == null) {
     throw PlatformException(
@@ -50,8 +50,7 @@ bool _deepEquals(Object? a, Object? b) {
   }
   if (a is List && b is List) {
     return a.length == b.length &&
-        a.indexed
-            .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
+        a.indexed.every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
   }
   if (a is Map && b is Map) {
     if (a.length != b.length) {
@@ -100,7 +99,6 @@ int _deepHash(Object? value) {
   return value.hashCode;
 }
 
-
 enum NativeInstallSource {
   googlePlay,
   amazonAppStore,
@@ -111,7 +109,7 @@ enum NativeInstallSource {
   testFlight,
   sideloaded,
   simulator,
-  unknown;
+  unknown,
 }
 
 class NativeInstallInfo {
@@ -140,7 +138,8 @@ class NativeInstallInfo {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static NativeInstallInfo decode(Object result) {
     result as List<Object?>;
@@ -161,7 +160,10 @@ class NativeInstallInfo {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(installDateEpochMs, other.installDateEpochMs) && _deepEquals(lastUpdateDateEpochMs, other.lastUpdateDateEpochMs) && _deepEquals(installSource, other.installSource) && _deepEquals(installerPackageName, other.installerPackageName);
+    return _deepEquals(installDateEpochMs, other.installDateEpochMs) &&
+        _deepEquals(lastUpdateDateEpochMs, other.lastUpdateDateEpochMs) &&
+        _deepEquals(installSource, other.installSource) &&
+        _deepEquals(installerPackageName, other.installerPackageName);
   }
 
   @override
@@ -174,7 +176,6 @@ class NativeInstallInfo {
   }
 }
 
-
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -182,10 +183,10 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    }    else if (value is NativeInstallSource) {
+    } else if (value is NativeInstallSource) {
       buffer.putUint8(129);
       writeValue(buffer, value.index);
-    }    else if (value is NativeInstallInfo) {
+    } else if (value is NativeInstallInfo) {
       buffer.putUint8(130);
       writeValue(buffer, value.encode());
     } else {
@@ -220,11 +221,11 @@ AppInstallInfoHostApiForNativeInterop? pigeon_getInstance_AppInstallInfoHostApi(
   );
 }
 
-
 abstract class AppInstallInfoHostApiForNativeInterop {
   /// Returns instance of AppInstallInfoHostApiForNativeInterop with specified [channelName] if one has been registered.
-  static AppInstallInfoHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
-      pigeon_native.pigeon_getInstance_AppInstallInfoHostApi(channelName: channelName);
+  static AppInstallInfoHostApiForNativeInterop? getInstance({
+    String channelName = defaultInstanceName,
+  }) => pigeon_native.pigeon_getInstance_AppInstallInfoHostApi(channelName: channelName);
 
   NativeInstallInfo getInstallInfo();
 }
@@ -234,14 +235,14 @@ class AppInstallInfoHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   AppInstallInfoHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      AppInstallInfoHostApiForNativeInterop? nativeInteropApi,
-  })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '',
-  _nativeInteropApi = nativeInteropApi;
-
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+    AppInstallInfoHostApiForNativeInterop? nativeInteropApi,
+  }) : pigeonVar_binaryMessenger = binaryMessenger,
+       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
+           ? '.$messageChannelSuffix'
+           : '',
+       _nativeInteropApi = nativeInteropApi;
 
   /// Creates an instance of [AppInstallInfoHostApi] that requests an instance of
   /// [AppInstallInfoHostApiForNativeInterop] from the host platform with a matching instance name
@@ -259,8 +260,8 @@ class AppInstallInfoHostApi {
     }
     final AppInstallInfoHostApiForNativeInterop? nativeInteropApi =
         AppInstallInfoHostApiForNativeInterop.getInstance(
-      channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
-    );
+          channelName: messageChannelSuffix.isEmpty ? defaultInstanceName : messageChannelSuffix,
+        );
     if (nativeInteropApi == null) {
       throw ArgumentError(
         'No AppInstallInfoHostApi instance with ${messageChannelSuffix.isEmpty ? 'no ' : ''}instance name ${messageChannelSuffix.isNotEmpty ? '"$messageChannelSuffix" ' : ''}found.',
@@ -284,7 +285,8 @@ class AppInstallInfoHostApi {
     if (_nativeInteropApi != null) {
       return _nativeInteropApi.getInstallInfo();
     }
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_install_info.AppInstallInfoHostApi.getInstallInfo$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.app_install_info.AppInstallInfoHostApi.getInstallInfo$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -293,11 +295,10 @@ class AppInstallInfoHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as NativeInstallInfo;
   }
 }

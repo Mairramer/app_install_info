@@ -37,7 +37,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    final info = _info;
+    final AppInstallInfo? info = _info;
 
     return MaterialApp(
       home: Scaffold(

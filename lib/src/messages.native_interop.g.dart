@@ -99,9 +99,7 @@ class _PigeonJniCodec {
   static JObject get _kotlinUnit {
     final JClass unitClass = JClass.forName('kotlin/Unit');
     try {
-      return unitClass
-          .staticFieldId('INSTANCE', 'Lkotlin/Unit;')
-          .get(unitClass, JObject.type);
+      return unitClass.staticFieldId('INSTANCE', 'Lkotlin/Unit;').get(unitClass, JObject.type);
     } finally {
       unitClass.release();
     }
@@ -162,14 +160,16 @@ class _PigeonJniCodec {
         entryValue?.release();
       }
       return res;
-          } else if (value.isInstanceOf(_classNativeInstallInfo)) {
-      return PigeonInternalNativeInstallInfoNativeInterop.fromJni(value as jni_bridge.NativeInstallInfo);
-        
-          } else if (value.isInstanceOf(_classNativeInstallSource)) {
-      return PigeonInternalNativeInstallSourceNativeInterop.fromJni(value as jni_bridge.NativeInstallSource);
-        
+    } else if (value.isInstanceOf(_classNativeInstallInfo)) {
+      return PigeonInternalNativeInstallInfoNativeInterop.fromJni(
+        value as jni_bridge.NativeInstallInfo,
+      );
+    } else if (value.isInstanceOf(_classNativeInstallSource)) {
+      return PigeonInternalNativeInstallSourceNativeInterop.fromJni(
+        value as jni_bridge.NativeInstallSource,
+      );
     } else {
-    throw ArgumentError.value(value);
+      throw ArgumentError.value(value);
     }
   }
 
@@ -194,38 +194,39 @@ class _PigeonJniCodec {
       return _int64ListToJni(value) as T;
     } else if (value is Float64List) {
       return _float64ListToJni(value) as T;
-    
     } else if (value is List<Object>) {
       return value.map<JObject>((e) => writeValue<JObject>(e)).toJList() as T;
     } else if (value is List) {
       return value.map<JObject?>((e) => writeValue<JObject?>(e)).toJList() as T;
-    
     } else if (value is Map<Object, Object>) {
       return value
-          .map<JObject, JObject>((k, v) =>
-              MapEntry(writeValue<JObject>(k), writeValue<JObject>(v)))
-          .toJMap() as T;
+              .map<JObject, JObject>(
+                (k, v) => MapEntry(writeValue<JObject>(k), writeValue<JObject>(v)),
+              )
+              .toJMap()
+          as T;
     } else if (value is Map<Object, Object?>) {
       return value
-          .map<JObject, JObject?>((k, v) =>
-              MapEntry(writeValue<JObject>(k), writeValue<JObject?>(v)))
-          .toJMap() as T;
+              .map<JObject, JObject?>(
+                (k, v) => MapEntry(writeValue<JObject>(k), writeValue<JObject?>(v)),
+              )
+              .toJMap()
+          as T;
     } else if (value is Map) {
       return value
-          .map<JObject?, JObject?>((k, v) =>
-              MapEntry(writeValue<JObject?>(k), writeValue<JObject?>(v)))
-          .toJMap() as T;
-          } else if (value is NativeInstallInfo) {
-        return value.toJni() as T;
-        
-          } else if (value is NativeInstallSource) {
-        return value.toJni() as T;
-        
+              .map<JObject?, JObject?>(
+                (k, v) => MapEntry(writeValue<JObject?>(k), writeValue<JObject?>(v)),
+              )
+              .toJMap()
+          as T;
+    } else if (value is NativeInstallInfo) {
+      return value.toJni() as T;
+    } else if (value is NativeInstallSource) {
+      return value.toJni() as T;
     } else {
-    throw ArgumentError.value(value);
+      throw ArgumentError.value(value);
     }
   }
-    
 }
 
 // ignore: unused_element
@@ -233,7 +234,11 @@ class _PigeonJniBuffers {
   static JByteArray encode(Object? value) {
     final ByteData data = pigeon_MessagesmessageCodec.encodeMessage(value)!;
     final JByteArray array = JByteArray(data.lengthInBytes);
-    array.setRange(0, data.lengthInBytes, data.buffer.asInt8List(data.offsetInBytes, data.lengthInBytes));
+    array.setRange(
+      0,
+      data.lengthInBytes,
+      data.buffer.asInt8List(data.offsetInBytes, data.lengthInBytes),
+    );
     return array;
   }
 
@@ -243,10 +248,11 @@ class _PigeonJniBuffers {
 
   static Object? decode(JByteArray? array) {
     final Uint8List? bytes = _jByteArrayToDart(array, release: true);
-    return bytes == null ? null : pigeon_MessagesmessageCodec.decodeMessage(ByteData.sublistView(bytes));
+    return bytes == null
+        ? null
+        : pigeon_MessagesmessageCodec.decodeMessage(ByteData.sublistView(bytes));
   }
 }
-
 
 // ignore: unused_element
 class _PigeonFfiCodec {
@@ -263,8 +269,7 @@ class _PigeonFfiCodec {
         return numValue.doubleValue;
       } else if (type == bool) {
         return numValue.boolValue;
-      }
-            else if (type == NativeInstallSource) {
+      } else if (type == NativeInstallSource) {
         return PigeonInternalNativeInstallSourceNativeInterop.fromNSNumber(numValue);
       }
 
@@ -291,18 +296,16 @@ class _PigeonFfiCodec {
       return res;
     } else if (ffi_bridge.MessagesNumberWrapper.isA(value)) {
       return _convertNumberWrapperToDart(ffi_bridge.MessagesNumberWrapper.as(value));
-          } else if (ffi_bridge.NativeInstallInfoBridge.isA(value)) {
-        return PigeonInternalNativeInstallInfoNativeInterop.fromFfi(ffi_bridge.NativeInstallInfoBridge.as(value));
-        
+    } else if (ffi_bridge.NativeInstallInfoBridge.isA(value)) {
+      return PigeonInternalNativeInstallInfoNativeInterop.fromFfi(
+        ffi_bridge.NativeInstallInfoBridge.as(value),
+      );
     } else {
-    throw ArgumentError.value(value);
+      throw ArgumentError.value(value);
     }
   }
 
-  static T writeValue<T extends ObjCObject?>(
-    Object? value, {
-    bool generic = false,
-  }) {
+  static T writeValue<T extends ObjCObject?>(Object? value, {bool generic = false}) {
     if (value == null) {
       if (_isTypeOrNullableType<T>(ObjCObject) || _isTypeOrNullableType<T>(NSObject)) {
         return ffi_bridge.MessagesPigeonInternalNull() as T;
@@ -311,46 +314,48 @@ class _PigeonFfiCodec {
     }
     if (value is bool) {
       return (generic
-          ? _convertToFfiNumberWrapper(value)
-          : NSNumber.alloc().initWithLong(value ? 1 : 0)) as T;
+              ? _convertToFfiNumberWrapper(value)
+              : NSNumber.alloc().initWithLong(value ? 1 : 0))
+          as T;
     } else if (value is double) {
-      return (generic
-          ? _convertToFfiNumberWrapper(value)
-          : NSNumber.alloc().initWithDouble(value)) as T;
+      return (generic ? _convertToFfiNumberWrapper(value) : NSNumber.alloc().initWithDouble(value))
+          as T;
       // ignore: avoid_double_and_int_checks
     } else if (value is int) {
-      return (generic
-          ? _convertToFfiNumberWrapper(value)
-          : NSNumber.alloc().initWithLong(value)) as T;
+      return (generic ? _convertToFfiNumberWrapper(value) : NSNumber.alloc().initWithLong(value))
+          as T;
     } else if (value is Enum) {
       return (generic
-          ? _convertToFfiNumberWrapper(value)
-          : NSNumber.alloc().initWithLong(value.index)) as T;
+              ? _convertToFfiNumberWrapper(value)
+              : NSNumber.alloc().initWithLong(value.index))
+          as T;
     } else if (value is String) {
       return NSString(value) as T;
     } else if (value is TypedData) {
       return _toPigeonTypedData(value) as T;
-    
     } else if (value is List) {
       final NSMutableArray res = NSMutableArray();
       for (final Object? entry in value) {
-        res.addObject(entry == null
-            ? ffi_bridge.MessagesPigeonInternalNull()
-            : writeValue(entry, generic: true));
+        res.addObject(
+          entry == null
+              ? ffi_bridge.MessagesPigeonInternalNull()
+              : writeValue(entry, generic: true),
+        );
       }
       return res as T;
-    
     } else if (value is Map) {
       final NSMutableDictionary res = NSMutableDictionary();
       for (final MapEntry<Object?, Object?> entry in value.entries) {
-        res.setObject(writeValue(entry.value, generic: true), forKey: NSCopying.as(writeValue(entry.key, generic: true)));
+        res.setObject(
+          writeValue(entry.value, generic: true),
+          forKey: NSCopying.as(writeValue(entry.key, generic: true)),
+        );
       }
       return res as T;
-          } else if (value is NativeInstallInfo) {
-        return value.toFfi() as T;
-        
+    } else if (value is NativeInstallInfo) {
+      return value.toFfi() as T;
     } else {
-    throw ArgumentError.value(value);
+      throw ArgumentError.value(value);
     }
   }
 }
@@ -385,8 +390,6 @@ ffi_bridge.MessagesPigeonTypedData _toPigeonTypedData(TypedData value) {
   );
 }
 
-
-
 Object? _getValueFromPigeonTypedData(ffi_bridge.MessagesPigeonTypedData value) {
   final NSData data = value.data;
   final ObjCObjectRef dataRef = data.object$.ref;
@@ -405,25 +408,16 @@ Object? _getValueFromPigeonTypedData(ffi_bridge.MessagesPigeonTypedData value) {
     final Pointer<Void> bytes = data.bytes;
     return switch (value.type) {
       0 => Uint8List.fromList(bytes.cast<Uint8>().asTypedList(lengthInBytes)),
-      1 => Int32List.fromList(
-        bytes.cast<Int32>().asTypedList(lengthInBytes ~/ 4),
-      ),
-      2 => Int64List.fromList(
-        bytes.cast<Int64>().asTypedList(lengthInBytes ~/ 8),
-      ),
-      3 => Float32List.fromList(
-        bytes.cast<Float>().asTypedList(lengthInBytes ~/ 4),
-      ),
-      4 => Float64List.fromList(
-        bytes.cast<Double>().asTypedList(lengthInBytes ~/ 8),
-      ),
+      1 => Int32List.fromList(bytes.cast<Int32>().asTypedList(lengthInBytes ~/ 4)),
+      2 => Int64List.fromList(bytes.cast<Int64>().asTypedList(lengthInBytes ~/ 8)),
+      3 => Float32List.fromList(bytes.cast<Float>().asTypedList(lengthInBytes ~/ 4)),
+      4 => Float64List.fromList(bytes.cast<Double>().asTypedList(lengthInBytes ~/ 8)),
       _ => throw ArgumentError.value(value),
     };
   } finally {
     dataRef.release();
   }
 }
-    
 
 // ignore: unused_element
 class _PigeonFfiBuffers {
@@ -454,10 +448,11 @@ class _PigeonFfiBuffers {
 
   static Object? decode(NSData? data) {
     final Uint8List? bytes = toUint8List(data);
-    return bytes == null ? null : pigeon_MessagesmessageCodec.decodeMessage(ByteData.sublistView(bytes));
+    return bytes == null
+        ? null
+        : pigeon_MessagesmessageCodec.decodeMessage(ByteData.sublistView(bytes));
   }
 }
-
 
 Object? _convertNumberWrapperToDart(ffi_bridge.MessagesNumberWrapper value) {
   switch (value.type) {
@@ -473,20 +468,31 @@ Object? _convertNumberWrapperToDart(ffi_bridge.MessagesNumberWrapper value) {
       throw ArgumentError.value(value);
   }
 }
+
 ffi_bridge.MessagesNumberWrapper _convertToFfiNumberWrapper(Object value) {
   switch (value) {
     case int _:
-      return ffi_bridge.MessagesNumberWrapper.alloc().initWithNumber(NSNumber.alloc().initWithLong(value), type: 1);
+      return ffi_bridge.MessagesNumberWrapper.alloc().initWithNumber(
+        NSNumber.alloc().initWithLong(value),
+        type: 1,
+      );
     case double _:
-      return ffi_bridge.MessagesNumberWrapper.alloc().initWithNumber(NSNumber.alloc().initWithDouble(value), type: 2);
+      return ffi_bridge.MessagesNumberWrapper.alloc().initWithNumber(
+        NSNumber.alloc().initWithDouble(value),
+        type: 2,
+      );
     case bool _:
-      return ffi_bridge.MessagesNumberWrapper.alloc().initWithNumber(NSNumber.alloc().initWithLong(value ? 1 : 0), type: 3);
+      return ffi_bridge.MessagesNumberWrapper.alloc().initWithNumber(
+        NSNumber.alloc().initWithLong(value ? 1 : 0),
+        type: 3,
+      );
     case NativeInstallSource _:
       return ffi_bridge.MessagesNumberWrapper.alloc().initWithNumber(value.toNSNumber(), type: 4);
     default:
       throw ArgumentError.value(value);
   }
 }
+
 bool _isType<T>(Type t) => T == t;
 bool _isTypeOrNullableType<T>(Type t) => _isType<T>(t) || _isType<T?>(t);
 
@@ -515,14 +521,11 @@ void _throwIfFfiError(ffi_bridge.PigeonError error) {
   }
 }
 
-PlatformException _wrapFfiError(ffi_bridge.PigeonError error) =>
-    PlatformException(
-      code: error.code!.toDartString(),
-      message: error.message?.toDartString(),
-      details: NSString.isA(error.details)
-          ? error.details!.toDartString()
-          : error.details,
-    );
+PlatformException _wrapFfiError(ffi_bridge.PigeonError error) => PlatformException(
+  code: error.code!.toDartString(),
+  message: error.message?.toDartString(),
+  details: NSString.isA(error.details) ? error.details!.toDartString() : error.details,
+);
 
 void _reportFfiError(ffi_bridge.PigeonError errorOut, Object e) {
   if (e is PlatformException) {
@@ -554,8 +557,6 @@ PlatformException _wrapJniException(JThrowable e) {
   );
 }
 
-
-
 extension PigeonInternalNativeInstallSourceNativeInterop on NativeInstallSource {
   jni_bridge.NativeInstallSource toJni() {
     return jni_bridge.NativeInstallSource.Companion.ofRaw(index)!;
@@ -576,7 +577,7 @@ extension PigeonInternalNativeInstallSourceNativeInterop on NativeInstallSource 
 
 extension PigeonInternalNativeInstallInfoNativeInterop on NativeInstallInfo {
   jni_bridge.NativeInstallInfo toJni() {
-    return jni_bridge.NativeInstallInfo (
+    return jni_bridge.NativeInstallInfo(
       installDateEpochMs,
       lastUpdateDateEpochMs,
       installSource.toJni(),
@@ -585,12 +586,18 @@ extension PigeonInternalNativeInstallInfoNativeInterop on NativeInstallInfo {
   }
 
   static NativeInstallInfo? fromJni(jni_bridge.NativeInstallInfo? jniClass) {
-    return jniClass == null ? null : NativeInstallInfo(
-      installDateEpochMs: jniClass.installDateEpochMs,
-      lastUpdateDateEpochMs: jniClass.lastUpdateDateEpochMs,
-      installSource: PigeonInternalNativeInstallSourceNativeInterop.fromJni(jniClass.installSource)!,
-      installerPackageName: jniClass.installerPackageName?.toDartString(releaseOriginal: true),
-    );
+    return jniClass == null
+        ? null
+        : NativeInstallInfo(
+            installDateEpochMs: jniClass.installDateEpochMs,
+            lastUpdateDateEpochMs: jniClass.lastUpdateDateEpochMs,
+            installSource: PigeonInternalNativeInstallSourceNativeInterop.fromJni(
+              jniClass.installSource,
+            )!,
+            installerPackageName: jniClass.installerPackageName?.toDartString(
+              releaseOriginal: true,
+            ),
+          );
   }
 
   ffi_bridge.NativeInstallInfoBridge toFfi() {
@@ -603,12 +610,14 @@ extension PigeonInternalNativeInstallInfoNativeInterop on NativeInstallInfo {
   }
 
   static NativeInstallInfo? fromFfi(ffi_bridge.NativeInstallInfoBridge? ffiClass) {
-    return ffiClass == null ? null : NativeInstallInfo(
-      installDateEpochMs: ffiClass.installDateEpochMs,
-      lastUpdateDateEpochMs: ffiClass.lastUpdateDateEpochMs,
-      installSource: NativeInstallSource.values[ffiClass.installSource.index],
-      installerPackageName: ffiClass.installerPackageName?.toDartString(),
-    );
+    return ffiClass == null
+        ? null
+        : NativeInstallInfo(
+            installDateEpochMs: ffiClass.installDateEpochMs,
+            lastUpdateDateEpochMs: ffiClass.lastUpdateDateEpochMs,
+            installSource: NativeInstallSource.values[ffiClass.installSource.index],
+            installerPackageName: ffiClass.installerPackageName?.toDartString(),
+          );
   }
 }
 
@@ -616,15 +625,20 @@ AppInstallInfoHostApiForNativeInterop? pigeon_getInstance_AppInstallInfoHostApi(
   String channelName = defaultInstanceName,
 }) => _AppInstallInfoHostApiForNativeInterop.getInstance(channelName: channelName);
 
-
 class _AppInstallInfoHostApiForNativeInterop implements AppInstallInfoHostApiForNativeInterop {
-  _AppInstallInfoHostApiForNativeInterop._withRegistrar({jni_bridge.AppInstallInfoHostApiRegistrar? jniApi, ffi_bridge.AppInstallInfoHostApiSetup? ffiApi}) : _jniApi = jniApi, _ffiApi = ffiApi;
+  _AppInstallInfoHostApiForNativeInterop._withRegistrar({
+    jni_bridge.AppInstallInfoHostApiRegistrar? jniApi,
+    ffi_bridge.AppInstallInfoHostApiSetup? ffiApi,
+  }) : _jniApi = jniApi,
+       _ffiApi = ffiApi;
 
   /// Returns instance of AppInstallInfoHostApiForNativeInterop with specified [channelName] if one has been registered.
   ///
   /// Returns the instance registered by this isolate's engine when it is known,
   /// and otherwise the most recent registration.
-  static AppInstallInfoHostApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) {
+  static AppInstallInfoHostApiForNativeInterop? getInstance({
+    String channelName = defaultInstanceName,
+  }) {
     if (Platform.isAndroid) {
       final int? engineId = PlatformDispatcher.instance.engineId;
       final JString jName = channelName.toJString();
@@ -650,11 +664,12 @@ class _AppInstallInfoHostApiForNativeInterop implements AppInstallInfoHostApiFor
       return _AppInstallInfoHostApiForNativeInterop._withRegistrar(jniApi: link);
     } else if (Platform.isIOS || Platform.isMacOS) {
       final int? engineId = PlatformDispatcher.instance.engineId;
-      final ffi_bridge.AppInstallInfoHostApiSetup? link = ffi_bridge.AppInstallInfoHostApiSetup.pigeonResolveInstanceWithEngineId(
-        engineId ?? _pigeonNoEngineKey,
-        affinityKey: _pigeonEngineAffinity ?? _pigeonNoEngineKey,
-        name: NSString(channelName),
-      );
+      final ffi_bridge.AppInstallInfoHostApiSetup? link =
+          ffi_bridge.AppInstallInfoHostApiSetup.pigeonResolveInstanceWithEngineId(
+            engineId ?? _pigeonNoEngineKey,
+            affinityKey: _pigeonEngineAffinity ?? _pigeonNoEngineKey,
+            name: NSString(channelName),
+          );
       if (link == null) {
         _throwNoInstanceError(channelName);
       }
@@ -666,7 +681,9 @@ class _AppInstallInfoHostApiForNativeInterop implements AppInstallInfoHostApiFor
       }
       return _AppInstallInfoHostApiForNativeInterop._withRegistrar(ffiApi: link);
     } else {
-      throw UnsupportedError('Native Interop is not supported on this platform. Use AppInstallInfoHostApi instead.');
+      throw UnsupportedError(
+        'Native Interop is not supported on this platform. Use AppInstallInfoHostApi instead.',
+      );
     }
   }
 
@@ -691,5 +708,4 @@ class _AppInstallInfoHostApiForNativeInterop implements AppInstallInfoHostApiFor
       throw _wrapJniException(e);
     }
   }
-
 }

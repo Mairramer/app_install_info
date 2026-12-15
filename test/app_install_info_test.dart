@@ -9,7 +9,7 @@ class _FakeHostApi implements AppInstallInfoHostApiForNativeInterop {
   _FakeHostApi({this.response, this.error});
 
   final NativeInstallInfo? response;
-  final Object? error;
+  final Exception? error;
 
   @override
   NativeInstallInfo getInstallInfo() {
@@ -20,8 +20,7 @@ class _FakeHostApi implements AppInstallInfoHostApiForNativeInterop {
   }
 }
 
-class _MockPlatform extends AppInstallInfoPlatform
-    with MockPlatformInterfaceMixin {
+class _MockPlatform extends AppInstallInfoPlatform with MockPlatformInterfaceMixin {
   _MockPlatform(this._info);
 
   final AppInstallInfo _info;
@@ -31,7 +30,7 @@ class _MockPlatform extends AppInstallInfoPlatform
 }
 
 void main() {
-  final initialPlatform = AppInstallInfoPlatform.instance;
+  final AppInstallInfoPlatform initialPlatform = AppInstallInfoPlatform.instance;
 
   tearDown(() {
     AppInstallInfoPlatform.instance = initialPlatform;
@@ -70,13 +69,10 @@ void main() {
         ),
       );
 
-      final info = platform.getInstallInfo();
+      final AppInstallInfo info = platform.getInstallInfo();
 
       expect(info.installDate, DateTime.fromMillisecondsSinceEpoch(installMs));
-      expect(
-        info.lastUpdateDate,
-        DateTime.fromMillisecondsSinceEpoch(updateMs),
-      );
+      expect(info.lastUpdateDate, DateTime.fromMillisecondsSinceEpoch(updateMs));
       expect(info.installSource, InstallSource.googlePlay);
       expect(info.installerPackageName, 'com.android.vending');
       expect(info.isFromOfficialStore, isTrue);
@@ -86,7 +82,7 @@ void main() {
     });
 
     test('maps all NativeInstallSource values', () {
-      for (final nativeSource in NativeInstallSource.values) {
+      for (final NativeInstallSource nativeSource in NativeInstallSource.values) {
         final platform = PigeonAppInstallInfo(
           hostApi: _FakeHostApi(
             response: NativeInstallInfo(
@@ -97,7 +93,7 @@ void main() {
           ),
         );
 
-        final info = platform.getInstallInfo();
+        final AppInstallInfo info = platform.getInstallInfo();
         expect(info.installSource.name, nativeSource.name);
       }
     });
@@ -105,10 +101,7 @@ void main() {
     test('wraps PlatformException into AppInstallInfoException', () {
       final platform = PigeonAppInstallInfo(
         hostApi: _FakeHostApi(
-          error: PlatformException(
-            code: 'UNAVAILABLE',
-            message: 'Could not read install info',
-          ),
+          error: PlatformException(code: 'UNAVAILABLE', message: 'Could not read install info'),
         ),
       );
 
@@ -125,7 +118,7 @@ void main() {
 
   group('AppInstallInfo helpers', () {
     test('installAge computes elapsed duration', () {
-      final installDate = DateTime.utc(2026, 1, 1);
+      final installDate = DateTime.utc(2026);
       final now = DateTime.utc(2026, 1, 11);
       final info = AppInstallInfo(
         installDate: installDate,

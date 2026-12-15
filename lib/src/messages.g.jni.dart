@@ -39,11 +39,8 @@ import 'package:jni/jni.dart' as jni$_;
 const _$jniVersionCheck = jni$_.JniVersionCheck(1, 2);
 
 /// from: `dev.mveloso.app_install_info.FlutterError`
-extension type FlutterError._(jni$_.JObject _$this)
-    implements RuntimeException {
-  static final _class = jni$_.JClass.forName(
-    r'dev/mveloso/app_install_info/FlutterError',
-  );
+extension type FlutterError._(jni$_.JObject _$this) implements RuntimeException {
+  static final _class = jni$_.JClass.forName(r'dev/mveloso/app_install_info/FlutterError');
 
   /// The type which includes information such as the signature of this class.
   static const jni$_.JType<FlutterError> type = $FlutterError$Type$();
@@ -58,11 +55,7 @@ extension type FlutterError._(jni$_.JObject _$this)
                 jni$_.Pointer<jni$_.Void>,
                 jni$_.JMethodIDPtr,
                 jni$_.VarArgs<
-                  (
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Pointer<jni$_.Void>,
-                  )
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
                 >,
               )
             >
@@ -79,11 +72,7 @@ extension type FlutterError._(jni$_.JObject _$this)
 
   /// from: `public void <init>(java.lang.String string, java.lang.String string1, java.lang.Object object)`
   /// The returned object must be released after use, by calling the [release] method.
-  factory FlutterError(
-    jni$_.JString string,
-    jni$_.JString? string1,
-    jni$_.JObject? object,
-  ) {
+  factory FlutterError(jni$_.JString string, jni$_.JString? string1, jni$_.JObject? object) {
     final _$$classRef = _class.reference;
     final _$string = string.reference;
     final _$string1 = string1?.reference ?? jni$_.jNullReference;
@@ -144,8 +133,7 @@ extension type FlutterError._(jni$_.JObject _$this)
     final _$string = string?.reference ?? jni$_.jNullReference;
     final _$string1 = string1?.reference ?? jni$_.jNullReference;
     final _$object = object?.reference ?? jni$_.jNullReference;
-    final _$defaultConstructorMarker =
-        defaultConstructorMarker?.reference ?? jni$_.jNullReference;
+    final _$defaultConstructorMarker = defaultConstructorMarker?.reference ?? jni$_.jNullReference;
     return _new$1(
       _$$classRef.pointer,
       _id_new$1.pointer,
@@ -167,27 +155,16 @@ extension FlutterError$$Methods on FlutterError {
   static final _get$code =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public final java.lang.String getCode()`
   /// The returned object must be released after use, by calling the [release] method.
   jni$_.JString get code {
     final _$$selfRef = reference;
-    return _get$code(
-      _$$selfRef.nonNullPointer,
-      _id_get$code.pointer,
-    ).object<jni$_.JString>();
+    return _get$code(_$$selfRef.nonNullPointer, _id_get$code.pointer).object<jni$_.JString>();
   }
 
   static final _id_get$message = FlutterError._class.instanceMethodId(
@@ -198,18 +175,10 @@ extension FlutterError$$Methods on FlutterError {
   static final _get$message =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public java.lang.String getMessage()`
   /// The returned object must be released after use, by calling the [release] method.
@@ -229,18 +198,10 @@ extension FlutterError$$Methods on FlutterError {
   static final _get$details =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public final java.lang.Object getDetails()`
   /// The returned object must be released after use, by calling the [release] method.
@@ -300,8 +261,7 @@ extension type AppInstallInfoHostApiRegistrar$Companion._(jni$_.JObject _$this)
     DefaultConstructorMarker? defaultConstructorMarker,
   ) {
     final _$$classRef = _class.reference;
-    final _$defaultConstructorMarker =
-        defaultConstructorMarker?.reference ?? jni$_.jNullReference;
+    final _$defaultConstructorMarker = defaultConstructorMarker?.reference ?? jni$_.jNullReference;
     return _new$(
       _$$classRef.pointer,
       _id_new$.pointer,
@@ -312,8 +272,8 @@ extension type AppInstallInfoHostApiRegistrar$Companion._(jni$_.JObject _$this)
 
 extension AppInstallInfoHostApiRegistrar$Companion$$Methods
     on AppInstallInfoHostApiRegistrar$Companion {
-  static final _id_pigeonResolveInstance =
-      AppInstallInfoHostApiRegistrar$Companion._class.instanceMethodId(
+  static final _id_pigeonResolveInstance = AppInstallInfoHostApiRegistrar$Companion._class
+      .instanceMethodId(
         r'pigeonResolveInstance',
         r'(JJLjava/lang/String;)Ldev/mveloso/app_install_info/AppInstallInfoHostApiRegistrar;',
       );
@@ -324,9 +284,7 @@ extension AppInstallInfoHostApiRegistrar$Companion$$Methods
               jni$_.JniResult Function(
                 jni$_.Pointer<jni$_.Void>,
                 jni$_.JMethodIDPtr,
-                jni$_.VarArgs<
-                  (jni$_.Int64, jni$_.Int64, jni$_.Pointer<jni$_.Void>)
-                >,
+                jni$_.VarArgs<(jni$_.Int64, jni$_.Int64, jni$_.Pointer<jni$_.Void>)>,
               )
             >
           >('globalEnv_CallObjectMethod')
@@ -358,8 +316,7 @@ extension AppInstallInfoHostApiRegistrar$Companion$$Methods
     ).object<AppInstallInfoHostApiRegistrar?>();
   }
 
-  static final _id_pigeonEngineKeyOf = AppInstallInfoHostApiRegistrar$Companion
-      ._class
+  static final _id_pigeonEngineKeyOf = AppInstallInfoHostApiRegistrar$Companion._class
       .instanceMethodId(
         r'pigeonEngineKeyOf',
         r'(Ldev/mveloso/app_install_info/AppInstallInfoHostApiRegistrar;)J',
@@ -384,12 +341,9 @@ extension AppInstallInfoHostApiRegistrar$Companion$$Methods
           >();
 
   /// from: `public fun pigeonEngineKeyOf(instance: dev.mveloso.app_install_info.AppInstallInfoHostApiRegistrar): kotlin.Long`
-  core$_.int pigeonEngineKeyOf(
-    AppInstallInfoHostApiRegistrar appInstallInfoHostApiRegistrar,
-  ) {
+  core$_.int pigeonEngineKeyOf(AppInstallInfoHostApiRegistrar appInstallInfoHostApiRegistrar) {
     final _$$selfRef = reference;
-    final _$appInstallInfoHostApiRegistrar =
-        appInstallInfoHostApiRegistrar.reference;
+    final _$appInstallInfoHostApiRegistrar = appInstallInfoHostApiRegistrar.reference;
     return _pigeonEngineKeyOf(
       _$$selfRef.nonNullPointer,
       _id_pigeonEngineKeyOf.pointer,
@@ -410,8 +364,7 @@ final class $AppInstallInfoHostApiRegistrar$Companion$Type$
 }
 
 /// from: `dev.mveloso.app_install_info.AppInstallInfoHostApiRegistrar`
-extension type AppInstallInfoHostApiRegistrar._(jni$_.JObject _$this)
-    implements jni$_.JObject {
+extension type AppInstallInfoHostApiRegistrar._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/mveloso/app_install_info/AppInstallInfoHostApiRegistrar',
   );
@@ -435,27 +388,16 @@ extension type AppInstallInfoHostApiRegistrar._(jni$_.JObject _$this)
   static final _new$ =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_NewObject')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public void <init>()`
   /// The returned object must be released after use, by calling the [release] method.
   factory AppInstallInfoHostApiRegistrar() {
     final _$$classRef = _class.reference;
-    return _new$(
-      _$$classRef.pointer,
-      _id_new$.pointer,
-    ).object<AppInstallInfoHostApiRegistrar>();
+    return _new$(_$$classRef.pointer, _id_new$.pointer).object<AppInstallInfoHostApiRegistrar>();
   }
 
   static final _id_pigeonResolveInstance = _class.staticMethodId(
@@ -469,9 +411,7 @@ extension type AppInstallInfoHostApiRegistrar._(jni$_.JObject _$this)
               jni$_.JniResult Function(
                 jni$_.Pointer<jni$_.Void>,
                 jni$_.JMethodIDPtr,
-                jni$_.VarArgs<
-                  (jni$_.Int64, jni$_.Int64, jni$_.Pointer<jni$_.Void>)
-                >,
+                jni$_.VarArgs<(jni$_.Int64, jni$_.Int64, jni$_.Pointer<jni$_.Void>)>,
               )
             >
           >('globalEnv_CallStaticObjectMethod')
@@ -531,8 +471,7 @@ extension type AppInstallInfoHostApiRegistrar._(jni$_.JObject _$this)
     AppInstallInfoHostApiRegistrar appInstallInfoHostApiRegistrar,
   ) {
     final _$$classRef = _class.reference;
-    final _$appInstallInfoHostApiRegistrar =
-        appInstallInfoHostApiRegistrar.reference;
+    final _$appInstallInfoHostApiRegistrar = appInstallInfoHostApiRegistrar.reference;
     return _pigeonEngineKeyOf(
       _$$classRef.pointer,
       _id_pigeonEngineKeyOf.pointer,
@@ -541,13 +480,11 @@ extension type AppInstallInfoHostApiRegistrar._(jni$_.JObject _$this)
   }
 }
 
-extension AppInstallInfoHostApiRegistrar$$Methods
-    on AppInstallInfoHostApiRegistrar {
-  static final _id_register = AppInstallInfoHostApiRegistrar._class
-      .instanceMethodId(
-        r'register',
-        r'(Ldev/mveloso/app_install_info/AppInstallInfoHostApi;Lio/flutter/embedding/engine/plugins/FlutterPlugin$FlutterPluginBinding;Ljava/lang/String;)V',
-      );
+extension AppInstallInfoHostApiRegistrar$$Methods on AppInstallInfoHostApiRegistrar {
+  static final _id_register = AppInstallInfoHostApiRegistrar._class.instanceMethodId(
+    r'register',
+    r'(Ldev/mveloso/app_install_info/AppInstallInfoHostApi;Lio/flutter/embedding/engine/plugins/FlutterPlugin$FlutterPluginBinding;Ljava/lang/String;)V',
+  );
 
   static final _register =
       jni$_.ProtectedJniExtensions.lookup<
@@ -556,11 +493,7 @@ extension AppInstallInfoHostApiRegistrar$$Methods
                 jni$_.Pointer<jni$_.Void>,
                 jni$_.JMethodIDPtr,
                 jni$_.VarArgs<
-                  (
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Pointer<jni$_.Void>,
-                  )
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
                 >,
               )
             >
@@ -594,11 +527,10 @@ extension AppInstallInfoHostApiRegistrar$$Methods
     ).check();
   }
 
-  static final _id_register$1 = AppInstallInfoHostApiRegistrar._class
-      .instanceMethodId(
-        r'register',
-        r'(Ldev/mveloso/app_install_info/AppInstallInfoHostApi;Lio/flutter/embedding/engine/FlutterEngine;Ljava/lang/String;)V',
-      );
+  static final _id_register$1 = AppInstallInfoHostApiRegistrar._class.instanceMethodId(
+    r'register',
+    r'(Ldev/mveloso/app_install_info/AppInstallInfoHostApi;Lio/flutter/embedding/engine/FlutterEngine;Ljava/lang/String;)V',
+  );
 
   static final _register$1 =
       jni$_.ProtectedJniExtensions.lookup<
@@ -607,11 +539,7 @@ extension AppInstallInfoHostApiRegistrar$$Methods
                 jni$_.Pointer<jni$_.Void>,
                 jni$_.JMethodIDPtr,
                 jni$_.VarArgs<
-                  (
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Pointer<jni$_.Void>,
-                  )
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
                 >,
               )
             >
@@ -645,11 +573,10 @@ extension AppInstallInfoHostApiRegistrar$$Methods
     ).check();
   }
 
-  static final _id_unregister = AppInstallInfoHostApiRegistrar._class
-      .instanceMethodId(
-        r'unregister',
-        r'(Ldev/mveloso/app_install_info/AppInstallInfoHostApi;Lio/flutter/embedding/engine/plugins/FlutterPlugin$FlutterPluginBinding;Ljava/lang/String;)V',
-      );
+  static final _id_unregister = AppInstallInfoHostApiRegistrar._class.instanceMethodId(
+    r'unregister',
+    r'(Ldev/mveloso/app_install_info/AppInstallInfoHostApi;Lio/flutter/embedding/engine/plugins/FlutterPlugin$FlutterPluginBinding;Ljava/lang/String;)V',
+  );
 
   static final _unregister =
       jni$_.ProtectedJniExtensions.lookup<
@@ -658,11 +585,7 @@ extension AppInstallInfoHostApiRegistrar$$Methods
                 jni$_.Pointer<jni$_.Void>,
                 jni$_.JMethodIDPtr,
                 jni$_.VarArgs<
-                  (
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Pointer<jni$_.Void>,
-                  )
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
                 >,
               )
             >
@@ -696,11 +619,10 @@ extension AppInstallInfoHostApiRegistrar$$Methods
     ).check();
   }
 
-  static final _id_unregister$1 = AppInstallInfoHostApiRegistrar._class
-      .instanceMethodId(
-        r'unregister',
-        r'(Ldev/mveloso/app_install_info/AppInstallInfoHostApi;Lio/flutter/embedding/engine/FlutterEngine;Ljava/lang/String;)V',
-      );
+  static final _id_unregister$1 = AppInstallInfoHostApiRegistrar._class.instanceMethodId(
+    r'unregister',
+    r'(Ldev/mveloso/app_install_info/AppInstallInfoHostApi;Lio/flutter/embedding/engine/FlutterEngine;Ljava/lang/String;)V',
+  );
 
   static final _unregister$1 =
       jni$_.ProtectedJniExtensions.lookup<
@@ -709,11 +631,7 @@ extension AppInstallInfoHostApiRegistrar$$Methods
                 jni$_.Pointer<jni$_.Void>,
                 jni$_.JMethodIDPtr,
                 jni$_.VarArgs<
-                  (
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Pointer<jni$_.Void>,
-                  )
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
                 >,
               )
             >
@@ -747,24 +665,18 @@ extension AppInstallInfoHostApiRegistrar$$Methods
     ).check();
   }
 
-  static final _id_get$installInfo = AppInstallInfoHostApiRegistrar._class
-      .instanceMethodId(r'getInstallInfo', r'()[B');
+  static final _id_get$installInfo = AppInstallInfoHostApiRegistrar._class.instanceMethodId(
+    r'getInstallInfo',
+    r'()[B',
+  );
 
   static final _get$installInfo =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public fun getInstallInfo(): kotlin.ByteArray?`
   /// The returned object must be released after use, by calling the [release] method.
@@ -784,20 +696,17 @@ final class $AppInstallInfoHostApiRegistrar$Type$
 
   @jni$_.internal
   @core$_.override
-  String get signature =>
-      r'Ldev/mveloso/app_install_info/AppInstallInfoHostApiRegistrar;';
+  String get signature => r'Ldev/mveloso/app_install_info/AppInstallInfoHostApiRegistrar;';
 }
 
 /// from: `dev.mveloso.app_install_info.NativeInstallInfo$Companion`
-extension type NativeInstallInfo$Companion._(jni$_.JObject _$this)
-    implements jni$_.JObject {
+extension type NativeInstallInfo$Companion._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/mveloso/app_install_info/NativeInstallInfo$Companion',
   );
 
   /// The type which includes information such as the signature of this class.
-  static const jni$_.JType<NativeInstallInfo$Companion> type =
-      $NativeInstallInfo$Companion$Type$();
+  static const jni$_.JType<NativeInstallInfo$Companion> type = $NativeInstallInfo$Companion$Type$();
   static final _id_new$ = _class.constructorId(
     r'(Lkotlin/jvm/internal/DefaultConstructorMarker;)V',
   );
@@ -822,12 +731,9 @@ extension type NativeInstallInfo$Companion._(jni$_.JObject _$this)
 
   /// from: `synthetic public void <init>(kotlin.jvm.internal.DefaultConstructorMarker defaultConstructorMarker)`
   /// The returned object must be released after use, by calling the [release] method.
-  factory NativeInstallInfo$Companion(
-    DefaultConstructorMarker? defaultConstructorMarker,
-  ) {
+  factory NativeInstallInfo$Companion(DefaultConstructorMarker? defaultConstructorMarker) {
     final _$$classRef = _class.reference;
-    final _$defaultConstructorMarker =
-        defaultConstructorMarker?.reference ?? jni$_.jNullReference;
+    final _$defaultConstructorMarker = defaultConstructorMarker?.reference ?? jni$_.jNullReference;
     return _new$(
       _$$classRef.pointer,
       _id_new$.pointer,
@@ -837,11 +743,10 @@ extension type NativeInstallInfo$Companion._(jni$_.JObject _$this)
 }
 
 extension NativeInstallInfo$Companion$$Methods on NativeInstallInfo$Companion {
-  static final _id_fromList = NativeInstallInfo$Companion._class
-      .instanceMethodId(
-        r'fromList',
-        r'(Ljava/util/List;)Ldev/mveloso/app_install_info/NativeInstallInfo;',
-      );
+  static final _id_fromList = NativeInstallInfo$Companion._class.instanceMethodId(
+    r'fromList',
+    r'(Ljava/util/List;)Ldev/mveloso/app_install_info/NativeInstallInfo;',
+  );
 
   static final _fromList =
       jni$_.ProtectedJniExtensions.lookup<
@@ -874,23 +779,18 @@ extension NativeInstallInfo$Companion$$Methods on NativeInstallInfo$Companion {
   }
 }
 
-final class $NativeInstallInfo$Companion$Type$
-    extends jni$_.JType<NativeInstallInfo$Companion> {
+final class $NativeInstallInfo$Companion$Type$ extends jni$_.JType<NativeInstallInfo$Companion> {
   @jni$_.internal
   const $NativeInstallInfo$Companion$Type$();
 
   @jni$_.internal
   @core$_.override
-  String get signature =>
-      r'Ldev/mveloso/app_install_info/NativeInstallInfo$Companion;';
+  String get signature => r'Ldev/mveloso/app_install_info/NativeInstallInfo$Companion;';
 }
 
 /// from: `dev.mveloso.app_install_info.NativeInstallInfo`
-extension type NativeInstallInfo._(jni$_.JObject _$this)
-    implements jni$_.JObject {
-  static final _class = jni$_.JClass.forName(
-    r'dev/mveloso/app_install_info/NativeInstallInfo',
-  );
+extension type NativeInstallInfo._(jni$_.JObject _$this) implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(r'dev/mveloso/app_install_info/NativeInstallInfo');
 
   /// The type which includes information such as the signature of this class.
   static const jni$_.JType<NativeInstallInfo> type = $NativeInstallInfo$Type$();
@@ -902,8 +802,7 @@ extension type NativeInstallInfo._(jni$_.JObject _$this)
   /// from: `static public final dev.mveloso.app_install_info.NativeInstallInfo$Companion Companion`
   /// The returned object must be released after use, by calling the [release] method.
   static NativeInstallInfo$Companion get Companion =>
-      _id_Companion.get(_class, NativeInstallInfo$Companion.type)
-          as NativeInstallInfo$Companion;
+      _id_Companion.get(_class, NativeInstallInfo$Companion.type) as NativeInstallInfo$Companion;
 
   static final _id_new$ = _class.constructorId(
     r'(JJLdev/mveloso/app_install_info/NativeInstallSource;Ljava/lang/String;)V',
@@ -916,12 +815,7 @@ extension type NativeInstallInfo._(jni$_.JObject _$this)
                 jni$_.Pointer<jni$_.Void>,
                 jni$_.JMethodIDPtr,
                 jni$_.VarArgs<
-                  (
-                    jni$_.Int64,
-                    jni$_.Int64,
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Pointer<jni$_.Void>,
-                  )
+                  (jni$_.Int64, jni$_.Int64, jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
                 >,
               )
             >
@@ -1005,11 +899,9 @@ extension type NativeInstallInfo._(jni$_.JObject _$this)
     DefaultConstructorMarker? defaultConstructorMarker,
   ) {
     final _$$classRef = _class.reference;
-    final _$nativeInstallSource =
-        nativeInstallSource?.reference ?? jni$_.jNullReference;
+    final _$nativeInstallSource = nativeInstallSource?.reference ?? jni$_.jNullReference;
     final _$string = string?.reference ?? jni$_.jNullReference;
-    final _$defaultConstructorMarker =
-        defaultConstructorMarker?.reference ?? jni$_.jNullReference;
+    final _$defaultConstructorMarker = defaultConstructorMarker?.reference ?? jni$_.jNullReference;
     return _new$1(
       _$$classRef.pointer,
       _id_new$1.pointer,
@@ -1024,24 +916,18 @@ extension type NativeInstallInfo._(jni$_.JObject _$this)
 }
 
 extension NativeInstallInfo$$Methods on NativeInstallInfo {
-  static final _id_get$installDateEpochMs = NativeInstallInfo._class
-      .instanceMethodId(r'getInstallDateEpochMs', r'()J');
+  static final _id_get$installDateEpochMs = NativeInstallInfo._class.instanceMethodId(
+    r'getInstallDateEpochMs',
+    r'()J',
+  );
 
   static final _get$installDateEpochMs =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallLongMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public final long getInstallDateEpochMs()`
   core$_.int get installDateEpochMs {
@@ -1052,24 +938,18 @@ extension NativeInstallInfo$$Methods on NativeInstallInfo {
     ).long;
   }
 
-  static final _id_get$lastUpdateDateEpochMs = NativeInstallInfo._class
-      .instanceMethodId(r'getLastUpdateDateEpochMs', r'()J');
+  static final _id_get$lastUpdateDateEpochMs = NativeInstallInfo._class.instanceMethodId(
+    r'getLastUpdateDateEpochMs',
+    r'()J',
+  );
 
   static final _get$lastUpdateDateEpochMs =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallLongMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public final long getLastUpdateDateEpochMs()`
   core$_.int get lastUpdateDateEpochMs {
@@ -1080,27 +960,18 @@ extension NativeInstallInfo$$Methods on NativeInstallInfo {
     ).long;
   }
 
-  static final _id_get$installSource = NativeInstallInfo._class
-      .instanceMethodId(
-        r'getInstallSource',
-        r'()Ldev/mveloso/app_install_info/NativeInstallSource;',
-      );
+  static final _id_get$installSource = NativeInstallInfo._class.instanceMethodId(
+    r'getInstallSource',
+    r'()Ldev/mveloso/app_install_info/NativeInstallSource;',
+  );
 
   static final _get$installSource =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public final dev.mveloso.app_install_info.NativeInstallSource getInstallSource()`
   /// The returned object must be released after use, by calling the [release] method.
@@ -1112,24 +983,18 @@ extension NativeInstallInfo$$Methods on NativeInstallInfo {
     ).object<NativeInstallSource>();
   }
 
-  static final _id_get$installerPackageName = NativeInstallInfo._class
-      .instanceMethodId(r'getInstallerPackageName', r'()Ljava/lang/String;');
+  static final _id_get$installerPackageName = NativeInstallInfo._class.instanceMethodId(
+    r'getInstallerPackageName',
+    r'()Ljava/lang/String;',
+  );
 
   static final _get$installerPackageName =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public final java.lang.String getInstallerPackageName()`
   /// The returned object must be released after use, by calling the [release] method.
@@ -1149,18 +1014,10 @@ extension NativeInstallInfo$$Methods on NativeInstallInfo {
   static final _toList =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public fun toList(): kotlin.collections.List<kotlin.Any?>`
   /// The returned object must be released after use, by calling the [release] method.
@@ -1199,41 +1056,23 @@ extension NativeInstallInfo$$Methods on NativeInstallInfo {
   core$_.bool equals(jni$_.JObject? object) {
     final _$$selfRef = reference;
     final _$object = object?.reference ?? jni$_.jNullReference;
-    return _equals(
-      _$$selfRef.nonNullPointer,
-      _id_equals.pointer,
-      _$object.pointer,
-    ).boolean;
+    return _equals(_$$selfRef.nonNullPointer, _id_equals.pointer, _$object.pointer).boolean;
   }
 
-  static final _id_hashCode$1 = NativeInstallInfo._class.instanceMethodId(
-    r'hashCode',
-    r'()I',
-  );
+  static final _id_hashCode$1 = NativeInstallInfo._class.instanceMethodId(r'hashCode', r'()I');
 
   static final _hashCode$1 =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallIntMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public fun hashCode(): kotlin.Int`
   core$_.int hashCode$1() {
     final _$$selfRef = reference;
-    return _hashCode$1(
-      _$$selfRef.nonNullPointer,
-      _id_hashCode$1.pointer,
-    ).integer;
+    return _hashCode$1(_$$selfRef.nonNullPointer, _id_hashCode$1.pointer).integer;
   }
 
   static final _id_toString$1 = NativeInstallInfo._class.instanceMethodId(
@@ -1244,49 +1083,27 @@ extension NativeInstallInfo$$Methods on NativeInstallInfo {
   static final _toString$1 =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public fun toString(): kotlin.String`
   /// The returned object must be released after use, by calling the [release] method.
   jni$_.JString toString$1() {
     final _$$selfRef = reference;
-    return _toString$1(
-      _$$selfRef.nonNullPointer,
-      _id_toString$1.pointer,
-    ).object<jni$_.JString>();
+    return _toString$1(_$$selfRef.nonNullPointer, _id_toString$1.pointer).object<jni$_.JString>();
   }
 
-  static final _id_component1 = NativeInstallInfo._class.instanceMethodId(
-    r'component1',
-    r'()J',
-  );
+  static final _id_component1 = NativeInstallInfo._class.instanceMethodId(r'component1', r'()J');
 
   static final _component1 =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallLongMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public operator fun component1(): kotlin.Long`
   core$_.int component1() {
@@ -1294,26 +1111,15 @@ extension NativeInstallInfo$$Methods on NativeInstallInfo {
     return _component1(_$$selfRef.nonNullPointer, _id_component1.pointer).long;
   }
 
-  static final _id_component2 = NativeInstallInfo._class.instanceMethodId(
-    r'component2',
-    r'()J',
-  );
+  static final _id_component2 = NativeInstallInfo._class.instanceMethodId(r'component2', r'()J');
 
   static final _component2 =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallLongMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public operator fun component2(): kotlin.Long`
   core$_.int component2() {
@@ -1329,18 +1135,10 @@ extension NativeInstallInfo$$Methods on NativeInstallInfo {
   static final _component3 =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public operator fun component3(): dev.mveloso.app_install_info.NativeInstallSource`
   /// The returned object must be released after use, by calling the [release] method.
@@ -1360,27 +1158,16 @@ extension NativeInstallInfo$$Methods on NativeInstallInfo {
   static final _component4 =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public operator fun component4(): kotlin.String?`
   /// The returned object must be released after use, by calling the [release] method.
   jni$_.JString? component4() {
     final _$$selfRef = reference;
-    return _component4(
-      _$$selfRef.nonNullPointer,
-      _id_component4.pointer,
-    ).object<jni$_.JString?>();
+    return _component4(_$$selfRef.nonNullPointer, _id_component4.pointer).object<jni$_.JString?>();
   }
 
   static final _id_copy = NativeInstallInfo._class.instanceMethodId(
@@ -1395,12 +1182,7 @@ extension NativeInstallInfo$$Methods on NativeInstallInfo {
                 jni$_.Pointer<jni$_.Void>,
                 jni$_.JMethodIDPtr,
                 jni$_.VarArgs<
-                  (
-                    jni$_.Int64,
-                    jni$_.Int64,
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Pointer<jni$_.Void>,
-                  )
+                  (jni$_.Int64, jni$_.Int64, jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
                 >,
               )
             >
@@ -1448,8 +1230,7 @@ final class $NativeInstallInfo$Type$ extends jni$_.JType<NativeInstallInfo> {
 }
 
 /// from: `dev.mveloso.app_install_info.NativeInstallSource$Companion`
-extension type NativeInstallSource$Companion._(jni$_.JObject _$this)
-    implements jni$_.JObject {
+extension type NativeInstallSource$Companion._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(
     r'dev/mveloso/app_install_info/NativeInstallSource$Companion',
   );
@@ -1481,12 +1262,9 @@ extension type NativeInstallSource$Companion._(jni$_.JObject _$this)
 
   /// from: `synthetic public void <init>(kotlin.jvm.internal.DefaultConstructorMarker defaultConstructorMarker)`
   /// The returned object must be released after use, by calling the [release] method.
-  factory NativeInstallSource$Companion(
-    DefaultConstructorMarker? defaultConstructorMarker,
-  ) {
+  factory NativeInstallSource$Companion(DefaultConstructorMarker? defaultConstructorMarker) {
     final _$$classRef = _class.reference;
-    final _$defaultConstructorMarker =
-        defaultConstructorMarker?.reference ?? jni$_.jNullReference;
+    final _$defaultConstructorMarker = defaultConstructorMarker?.reference ?? jni$_.jNullReference;
     return _new$(
       _$$classRef.pointer,
       _id_new$.pointer,
@@ -1495,13 +1273,11 @@ extension type NativeInstallSource$Companion._(jni$_.JObject _$this)
   }
 }
 
-extension NativeInstallSource$Companion$$Methods
-    on NativeInstallSource$Companion {
-  static final _id_ofRaw = NativeInstallSource$Companion._class
-      .instanceMethodId(
-        r'ofRaw',
-        r'(I)Ldev/mveloso/app_install_info/NativeInstallSource;',
-      );
+extension NativeInstallSource$Companion$$Methods on NativeInstallSource$Companion {
+  static final _id_ofRaw = NativeInstallSource$Companion._class.instanceMethodId(
+    r'ofRaw',
+    r'(I)Ldev/mveloso/app_install_info/NativeInstallSource;',
+  );
 
   static final _ofRaw =
       jni$_.ProtectedJniExtensions.lookup<
@@ -1514,22 +1290,14 @@ extension NativeInstallSource$Companion$$Methods
             >
           >('globalEnv_CallObjectMethod')
           .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-              core$_.int,
-            )
+            jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr, core$_.int)
           >();
 
   /// from: `public fun ofRaw(raw: kotlin.Int): dev.mveloso.app_install_info.NativeInstallSource?`
   /// The returned object must be released after use, by calling the [release] method.
   NativeInstallSource? ofRaw(core$_.int i) {
     final _$$selfRef = reference;
-    return _ofRaw(
-      _$$selfRef.nonNullPointer,
-      _id_ofRaw.pointer,
-      i,
-    ).object<NativeInstallSource?>();
+    return _ofRaw(_$$selfRef.nonNullPointer, _id_ofRaw.pointer, i).object<NativeInstallSource?>();
   }
 }
 
@@ -1540,19 +1308,15 @@ final class $NativeInstallSource$Companion$Type$
 
   @jni$_.internal
   @core$_.override
-  String get signature =>
-      r'Ldev/mveloso/app_install_info/NativeInstallSource$Companion;';
+  String get signature => r'Ldev/mveloso/app_install_info/NativeInstallSource$Companion;';
 }
 
 /// from: `dev.mveloso.app_install_info.NativeInstallSource`
 extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
-  static final _class = jni$_.JClass.forName(
-    r'dev/mveloso/app_install_info/NativeInstallSource',
-  );
+  static final _class = jni$_.JClass.forName(r'dev/mveloso/app_install_info/NativeInstallSource');
 
   /// The type which includes information such as the signature of this class.
-  static const jni$_.JType<NativeInstallSource> type =
-      $NativeInstallSource$Type$();
+  static const jni$_.JType<NativeInstallSource> type = $NativeInstallSource$Type$();
   static final _id_Companion = _class.staticFieldId(
     r'Companion',
     r'Ldev/mveloso/app_install_info/NativeInstallSource$Companion;',
@@ -1572,8 +1336,7 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource GOOGLE_PLAY`
   /// The returned object must be released after use, by calling the [release] method.
   static NativeInstallSource get GOOGLE_PLAY =>
-      _id_GOOGLE_PLAY.get(_class, NativeInstallSource.type)
-          as NativeInstallSource;
+      _id_GOOGLE_PLAY.get(_class, NativeInstallSource.type) as NativeInstallSource;
 
   static final _id_AMAZON_APP_STORE = _class.staticFieldId(
     r'AMAZON_APP_STORE',
@@ -1583,8 +1346,7 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource AMAZON_APP_STORE`
   /// The returned object must be released after use, by calling the [release] method.
   static NativeInstallSource get AMAZON_APP_STORE =>
-      _id_AMAZON_APP_STORE.get(_class, NativeInstallSource.type)
-          as NativeInstallSource;
+      _id_AMAZON_APP_STORE.get(_class, NativeInstallSource.type) as NativeInstallSource;
 
   static final _id_GALAXY_STORE = _class.staticFieldId(
     r'GALAXY_STORE',
@@ -1594,8 +1356,7 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource GALAXY_STORE`
   /// The returned object must be released after use, by calling the [release] method.
   static NativeInstallSource get GALAXY_STORE =>
-      _id_GALAXY_STORE.get(_class, NativeInstallSource.type)
-          as NativeInstallSource;
+      _id_GALAXY_STORE.get(_class, NativeInstallSource.type) as NativeInstallSource;
 
   static final _id_HUAWEI_APP_GALLERY = _class.staticFieldId(
     r'HUAWEI_APP_GALLERY',
@@ -1605,8 +1366,7 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource HUAWEI_APP_GALLERY`
   /// The returned object must be released after use, by calling the [release] method.
   static NativeInstallSource get HUAWEI_APP_GALLERY =>
-      _id_HUAWEI_APP_GALLERY.get(_class, NativeInstallSource.type)
-          as NativeInstallSource;
+      _id_HUAWEI_APP_GALLERY.get(_class, NativeInstallSource.type) as NativeInstallSource;
 
   static final _id_APP_STORE = _class.staticFieldId(
     r'APP_STORE',
@@ -1616,8 +1376,7 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource APP_STORE`
   /// The returned object must be released after use, by calling the [release] method.
   static NativeInstallSource get APP_STORE =>
-      _id_APP_STORE.get(_class, NativeInstallSource.type)
-          as NativeInstallSource;
+      _id_APP_STORE.get(_class, NativeInstallSource.type) as NativeInstallSource;
 
   static final _id_MAC_APP_STORE = _class.staticFieldId(
     r'MAC_APP_STORE',
@@ -1627,8 +1386,7 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource MAC_APP_STORE`
   /// The returned object must be released after use, by calling the [release] method.
   static NativeInstallSource get MAC_APP_STORE =>
-      _id_MAC_APP_STORE.get(_class, NativeInstallSource.type)
-          as NativeInstallSource;
+      _id_MAC_APP_STORE.get(_class, NativeInstallSource.type) as NativeInstallSource;
 
   static final _id_TEST_FLIGHT = _class.staticFieldId(
     r'TEST_FLIGHT',
@@ -1638,8 +1396,7 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource TEST_FLIGHT`
   /// The returned object must be released after use, by calling the [release] method.
   static NativeInstallSource get TEST_FLIGHT =>
-      _id_TEST_FLIGHT.get(_class, NativeInstallSource.type)
-          as NativeInstallSource;
+      _id_TEST_FLIGHT.get(_class, NativeInstallSource.type) as NativeInstallSource;
 
   static final _id_SIDELOADED = _class.staticFieldId(
     r'SIDELOADED',
@@ -1649,8 +1406,7 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource SIDELOADED`
   /// The returned object must be released after use, by calling the [release] method.
   static NativeInstallSource get SIDELOADED =>
-      _id_SIDELOADED.get(_class, NativeInstallSource.type)
-          as NativeInstallSource;
+      _id_SIDELOADED.get(_class, NativeInstallSource.type) as NativeInstallSource;
 
   static final _id_SIMULATOR = _class.staticFieldId(
     r'SIMULATOR',
@@ -1660,8 +1416,7 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource SIMULATOR`
   /// The returned object must be released after use, by calling the [release] method.
   static NativeInstallSource get SIMULATOR =>
-      _id_SIMULATOR.get(_class, NativeInstallSource.type)
-          as NativeInstallSource;
+      _id_SIMULATOR.get(_class, NativeInstallSource.type) as NativeInstallSource;
 
   static final _id_UNKNOWN = _class.staticFieldId(
     r'UNKNOWN',
@@ -1681,18 +1436,10 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   static final _values =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallStaticObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `static public dev.mveloso.app_install_info.NativeInstallSource[] values()`
   /// The returned object must be released after use, by calling the [release] method.
@@ -1747,51 +1494,29 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   static final _get$entries =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallStaticObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `static public kotlin.enums.EnumEntries<dev.mveloso.app_install_info.NativeInstallSource> getEntries()`
   /// The returned object must be released after use, by calling the [release] method.
   static EnumEntries get entries {
     final _$$classRef = _class.reference;
-    return _get$entries(
-      _$$classRef.pointer,
-      _id_get$entries.pointer,
-    ).object<EnumEntries>();
+    return _get$entries(_$$classRef.pointer, _id_get$entries.pointer).object<EnumEntries>();
   }
 }
 
 extension NativeInstallSource$$Methods on NativeInstallSource {
-  static final _id_get$raw = NativeInstallSource._class.instanceMethodId(
-    r'getRaw',
-    r'()I',
-  );
+  static final _id_get$raw = NativeInstallSource._class.instanceMethodId(r'getRaw', r'()I');
 
   static final _get$raw =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
+              jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)
             >
           >('globalEnv_CallIntMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
+          .asFunction<jni$_.JniResult Function(jni$_.Pointer<jni$_.Void>, jni$_.JMethodIDPtr)>();
 
   /// from: `public final int getRaw()`
   core$_.int get raw {
@@ -1800,8 +1525,7 @@ extension NativeInstallSource$$Methods on NativeInstallSource {
   }
 }
 
-final class $NativeInstallSource$Type$
-    extends jni$_.JType<NativeInstallSource> {
+final class $NativeInstallSource$Type$ extends jni$_.JType<NativeInstallSource> {
   @jni$_.internal
   const $NativeInstallSource$Type$();
 
@@ -1815,8 +1539,7 @@ final class $NativeInstallSource$Type$
 /// WARNING: RuntimeException is a stub. To generate bindings for this class, include
 /// java.lang.RuntimeException in your config's classes list.
 ///
-extension type RuntimeException._(jni$_.JObject _$this)
-    implements jni$_.JObject {
+extension type RuntimeException._(jni$_.JObject _$this) implements jni$_.JObject {
   static const jni$_.JType<RuntimeException> type = $RuntimeException$Type$();
 }
 
@@ -1834,14 +1557,11 @@ final class $RuntimeException$Type$ extends jni$_.JType<RuntimeException> {
 /// WARNING: DefaultConstructorMarker is a stub. To generate bindings for this class, include
 /// kotlin.jvm.internal.DefaultConstructorMarker in your config's classes list.
 ///
-extension type DefaultConstructorMarker._(jni$_.JObject _$this)
-    implements jni$_.JObject {
-  static const jni$_.JType<DefaultConstructorMarker> type =
-      $DefaultConstructorMarker$Type$();
+extension type DefaultConstructorMarker._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<DefaultConstructorMarker> type = $DefaultConstructorMarker$Type$();
 }
 
-final class $DefaultConstructorMarker$Type$
-    extends jni$_.JType<DefaultConstructorMarker> {
+final class $DefaultConstructorMarker$Type$ extends jni$_.JType<DefaultConstructorMarker> {
   @jni$_.internal
   const $DefaultConstructorMarker$Type$();
 
@@ -1855,21 +1575,17 @@ final class $DefaultConstructorMarker$Type$
 /// WARNING: AppInstallInfoHostApi is a stub. To generate bindings for this class, include
 /// dev.mveloso.app_install_info.AppInstallInfoHostApi in your config's classes list.
 ///
-extension type AppInstallInfoHostApi._(jni$_.JObject _$this)
-    implements jni$_.JObject {
-  static const jni$_.JType<AppInstallInfoHostApi> type =
-      $AppInstallInfoHostApi$Type$();
+extension type AppInstallInfoHostApi._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<AppInstallInfoHostApi> type = $AppInstallInfoHostApi$Type$();
 }
 
-final class $AppInstallInfoHostApi$Type$
-    extends jni$_.JType<AppInstallInfoHostApi> {
+final class $AppInstallInfoHostApi$Type$ extends jni$_.JType<AppInstallInfoHostApi> {
   @jni$_.internal
   const $AppInstallInfoHostApi$Type$();
 
   @jni$_.internal
   @core$_.override
-  String get signature =>
-      r'Ldev/mveloso/app_install_info/AppInstallInfoHostApi;';
+  String get signature => r'Ldev/mveloso/app_install_info/AppInstallInfoHostApi;';
 }
 
 /// from: `io.flutter.embedding.engine.plugins.FlutterPlugin$FlutterPluginBinding`
