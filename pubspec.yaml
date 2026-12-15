@@ -1,0 +1,53 @@
+name: app_install_info
+description: >-
+  Flutter plugin to retrieve app installation date, last update date, and
+  install source (Play Store, App Store, TestFlight, sideload) via Pigeon
+  native interop (FFI & JNI).
+version: 0.1.0
+homepage: https://github.com/Mairramer/app_install_info
+repository: https://github.com/Mairramer/app_install_info
+issue_tracker: https://github.com/Mairramer/app_install_info/issues
+topics:
+  - install-date
+  - install-info
+  - package-info
+  - pigeon
+  - interop
+
+environment:
+  sdk: ^3.11.0
+  flutter: '>=3.41.0'
+
+dependencies:
+  ffi: ^2.2.0
+  flutter:
+    sdk: flutter
+  jni: ^1.2.0
+  meta: ^1.18.0
+  objective_c: ^9.6.4
+  plugin_platform_interface: ^2.0.2
+
+dev_dependencies:
+  ffigen: ^22.0.0
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  jnigen: ^1.0.0
+  path: ^1.9.1
+  pigeon: ^30.0.5
+  pub_semver: ^2.2.1
+  swift2objc: ^0.3.1
+  swiftgen: ^0.2.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: dev.mveloso.app_install_info
+        pluginClass: AppInstallInfoPlugin
+      ios:
+        pluginClass: AppInstallInfoPlugin
+        sharedDarwinSource: true
+      macos:
+        pluginClass: AppInstallInfoPlugin
+        sharedDarwinSource: true
