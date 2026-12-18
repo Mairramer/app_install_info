@@ -125,8 +125,15 @@ public class AppInstallInfoPlugin: NSObject, FlutterPlugin, AppInstallInfoHostAp
             }
         #endif
 
-        guard let data = try? Data(contentsOf: profileURL),
-            let content = String(data: data, encoding: .isoLatin1),
+        guard let data = try? Data(contentsOf: profileURL) else {
+            return nil
+        }
+
+        return Self.parseMobileProvision(data: data)
+    }
+
+    static func parseMobileProvision(data: Data) -> NativeInstallSource? {
+        guard let content = String(data: data, encoding: .isoLatin1),
             let startRange = content.range(of: "<?xml"),
             let endRange = content.range(of: "</plist>")
         else {

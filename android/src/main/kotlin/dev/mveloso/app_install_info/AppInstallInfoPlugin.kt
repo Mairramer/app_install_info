@@ -1,6 +1,7 @@
 package dev.mveloso.app_install_info
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
@@ -41,7 +42,12 @@ class AppInstallInfoPlugin : FlutterPlugin, AppInstallInfoHostApi {
         }
 
         val sourceDetails = readInstallSourceDetails(packageManager, packageName)
-        val installSource = mapInstallSource(sourceDetails.installerPackageName)
+        val isDebuggable = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        val installSource = mapInstallSource(
+            installerPackageName = sourceDetails.installerPackageName,
+            isEmulatorDevice = isEmulator(),
+            isDebuggable = isDebuggable,
+        )
 
         return NativeInstallInfo(
             installDateEpochMs = packageInfo.firstInstallTime,
@@ -111,15 +117,16 @@ class AppInstallInfoPlugin : FlutterPlugin, AppInstallInfoHostApi {
     internal fun mapInstallSource(
         installerPackageName: String?,
         isEmulatorDevice: Boolean = isEmulator(),
+        isDebuggable: Boolean = false,
     ): NativeInstallSource {
         if (installerPackageName.isNullOrEmpty() ||
             installerPackageName == "com.android.packageinstaller" ||
             installerPackageName == "com.google.android.packageinstaller"
         ) {
-            return if (isEmulatorDevice) {
-                NativeInstallSource.EMULATOR
-            } else {
-                NativeInstallSource.SIDELOADED
+            return when {
+                isEmulatorDevice -> NativeInstallSource.EMULATOR
+                isDebuggable -> NativeInstallSource.DEBUG
+                else -> NativeInstallSource.SIDELOADED
             }
         }
         return when (installerPackageName) {

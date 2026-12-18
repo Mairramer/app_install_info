@@ -176,7 +176,7 @@ class AppInstallInfo {
   /// Android Emulator).
   bool get isVirtualDevice => installSource.isVirtualDevice;
 
-  /// Whether the app is a debug build (detected on iOS / macOS).
+  /// Whether the app is a debug build running outside a store or virtual device.
   bool get isDebug => installSource == InstallSource.debug;
 
   /// Serializes this [AppInstallInfo] into a JSON-compatible map.

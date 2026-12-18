@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'app_install_info'
-  s.version          = '0.2.0'
+  s.version          = '0.3.0'
   s.summary          = 'Flutter plugin to retrieve app install date, last update date, and install source.'
   s.description      = <<-DESC
 Flutter plugin to retrieve app installation date, last update date, and install source

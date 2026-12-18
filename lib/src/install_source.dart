@@ -39,7 +39,7 @@ enum InstallSource {
   /// Installed via Apple Enterprise distribution (iOS / macOS).
   enterprise,
 
-  /// Running a debug build (detected on iOS / macOS).
+  /// Running a debug build outside a store or virtual device.
   debug,
 
   /// Installed directly outside an official store (e.g. APK sideload or

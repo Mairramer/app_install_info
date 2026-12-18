@@ -35,7 +35,11 @@ internal class AppInstallInfoPluginTest {
         assertEquals(NativeInstallSource.SIDELOADED, plugin.mapInstallSource("com.android.packageinstaller", isEmulatorDevice = false))
         assertEquals(NativeInstallSource.SIDELOADED, plugin.mapInstallSource("com.google.android.packageinstaller", isEmulatorDevice = false))
         assertEquals(NativeInstallSource.EMULATOR, plugin.mapInstallSource(null, isEmulatorDevice = true))
+        assertEquals(NativeInstallSource.EMULATOR, plugin.mapInstallSource(null, isEmulatorDevice = true, isDebuggable = true))
         assertEquals(NativeInstallSource.EMULATOR, plugin.mapInstallSource("com.android.packageinstaller", isEmulatorDevice = true))
+        assertEquals(NativeInstallSource.DEBUG, plugin.mapInstallSource(null, isEmulatorDevice = false, isDebuggable = true))
+        assertEquals(NativeInstallSource.DEBUG, plugin.mapInstallSource("com.google.android.packageinstaller", isEmulatorDevice = false, isDebuggable = true))
+        assertEquals(NativeInstallSource.GOOGLE_PLAY, plugin.mapInstallSource("com.android.vending", isEmulatorDevice = false, isDebuggable = true))
         assertEquals(NativeInstallSource.UNKNOWN, plugin.mapInstallSource("com.example.custominstaller", isEmulatorDevice = false))
     }
 }
