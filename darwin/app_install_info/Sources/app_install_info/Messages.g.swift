@@ -74,6 +74,8 @@ private func wrapNumber(number: Any) -> MessagesNumberWrapper {
   switch number {
     case let value as NativeInstallSource:
       return MessagesNumberWrapper(number: NSNumber(value: value.rawValue), type: 4)
+    case let value as NativePackageSource:
+      return MessagesNumberWrapper(number: NSNumber(value: value.rawValue), type: 5)
     default:
       return MessagesNumberWrapper(number: NSNumber(value: 0), type: 0)
   }
@@ -89,6 +91,8 @@ private func unwrapNumber(wrappedNumber: MessagesNumberWrapper) -> Any {
       return wrappedNumber.number.boolValue
     case 4:
       return NativeInstallSource(rawValue: wrappedNumber.number.intValue)!
+    case 5:
+      return NativePackageSource(rawValue: wrappedNumber.number.intValue)!
     default:
       return wrappedNumber.number.int64Value
   }
@@ -379,12 +383,24 @@ fileprivate enum PigeonEngineKeys {
   case amazonAppStore = 1
   case galaxyStore = 2
   case huaweiAppGallery = 3
-  case appStore = 4
-  case macAppStore = 5
-  case testFlight = 6
-  case sideloaded = 7
-  case simulator = 8
-  case unknown = 9
+  case fDroid = 4
+  case xiaomiGetApps = 5
+  case oppoAppMarket = 6
+  case vivoAppStore = 7
+  case appStore = 8
+  case macAppStore = 9
+  case testFlight = 10
+  case sideloaded = 11
+  case simulator = 12
+  case unknown = 13
+}
+
+@objc enum NativePackageSource: Int, CaseIterable {
+  case unspecified = 0
+  case other = 1
+  case store = 2
+  case localFile = 3
+  case downloadedFile = 4
 }
 
 /// Generated class from Pigeon that represents data sent in messages.
@@ -393,6 +409,10 @@ struct NativeInstallInfo: Hashable, CustomStringConvertible {
   var lastUpdateDateEpochMs: Int64
   var installSource: NativeInstallSource
   var installerPackageName: String? = nil
+  var initiatingPackageName: String? = nil
+  var originatingPackageName: String? = nil
+  var updateOwnerPackageName: String? = nil
+  var packageSource: NativePackageSource? = nil
 
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
@@ -401,12 +421,20 @@ struct NativeInstallInfo: Hashable, CustomStringConvertible {
     let lastUpdateDateEpochMs = pigeonVar_list[1] as! Int64
     let installSource = pigeonVar_list[2] as! NativeInstallSource
     let installerPackageName: String? = nilOrValue(pigeonVar_list[3])
+    let initiatingPackageName: String? = nilOrValue(pigeonVar_list[4])
+    let originatingPackageName: String? = nilOrValue(pigeonVar_list[5])
+    let updateOwnerPackageName: String? = nilOrValue(pigeonVar_list[6])
+    let packageSource: NativePackageSource? = nilOrValue(pigeonVar_list[7])
 
     return NativeInstallInfo(
       installDateEpochMs: installDateEpochMs,
       lastUpdateDateEpochMs: lastUpdateDateEpochMs,
       installSource: installSource,
-      installerPackageName: installerPackageName
+      installerPackageName: installerPackageName,
+      initiatingPackageName: initiatingPackageName,
+      originatingPackageName: originatingPackageName,
+      updateOwnerPackageName: updateOwnerPackageName,
+      packageSource: packageSource
     )
   }
   func toList() -> [Any?] {
@@ -415,13 +443,17 @@ struct NativeInstallInfo: Hashable, CustomStringConvertible {
       lastUpdateDateEpochMs,
       installSource,
       installerPackageName,
+      initiatingPackageName,
+      originatingPackageName,
+      updateOwnerPackageName,
+      packageSource,
     ]
   }
   static func == (lhs: NativeInstallInfo, rhs: NativeInstallInfo) -> Bool {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.installDateEpochMs, rhs.installDateEpochMs) && MessagesPigeonInternal.deepEquals(lhs.lastUpdateDateEpochMs, rhs.lastUpdateDateEpochMs) && MessagesPigeonInternal.deepEquals(lhs.installSource, rhs.installSource) && MessagesPigeonInternal.deepEquals(lhs.installerPackageName, rhs.installerPackageName)
+    return MessagesPigeonInternal.deepEquals(lhs.installDateEpochMs, rhs.installDateEpochMs) && MessagesPigeonInternal.deepEquals(lhs.lastUpdateDateEpochMs, rhs.lastUpdateDateEpochMs) && MessagesPigeonInternal.deepEquals(lhs.installSource, rhs.installSource) && MessagesPigeonInternal.deepEquals(lhs.installerPackageName, rhs.installerPackageName) && MessagesPigeonInternal.deepEquals(lhs.initiatingPackageName, rhs.initiatingPackageName) && MessagesPigeonInternal.deepEquals(lhs.originatingPackageName, rhs.originatingPackageName) && MessagesPigeonInternal.deepEquals(lhs.updateOwnerPackageName, rhs.updateOwnerPackageName) && MessagesPigeonInternal.deepEquals(lhs.packageSource, rhs.packageSource)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -430,10 +462,14 @@ struct NativeInstallInfo: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: lastUpdateDateEpochMs, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: installSource, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: installerPackageName, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: initiatingPackageName, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: originatingPackageName, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: updateOwnerPackageName, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: packageSource, hasher: &hasher)
   }
 
   public var description: String {
-    return "NativeInstallInfo(installDateEpochMs: \(String(describing: installDateEpochMs)), lastUpdateDateEpochMs: \(String(describing: lastUpdateDateEpochMs)), installSource: \(String(describing: installSource)), installerPackageName: \(String(describing: installerPackageName)))"
+    return "NativeInstallInfo(installDateEpochMs: \(String(describing: installDateEpochMs)), lastUpdateDateEpochMs: \(String(describing: lastUpdateDateEpochMs)), installSource: \(String(describing: installSource)), installerPackageName: \(String(describing: installerPackageName)), initiatingPackageName: \(String(describing: initiatingPackageName)), originatingPackageName: \(String(describing: originatingPackageName)), updateOwnerPackageName: \(String(describing: updateOwnerPackageName)), packageSource: \(String(describing: packageSource)))"
   }
 }
 
@@ -443,17 +479,29 @@ struct NativeInstallInfo: Hashable, CustomStringConvertible {
     installDateEpochMs: Int64,
     lastUpdateDateEpochMs: Int64,
     installSource: NativeInstallSource,
-    installerPackageName: NSString? = nil
+    installerPackageName: NSString? = nil,
+    initiatingPackageName: NSString? = nil,
+    originatingPackageName: NSString? = nil,
+    updateOwnerPackageName: NSString? = nil,
+    packageSource: NSNumber? = nil
   ) {
     self.installDateEpochMs = installDateEpochMs
     self.lastUpdateDateEpochMs = lastUpdateDateEpochMs
     self.installSource = installSource
     self.installerPackageName = installerPackageName
+    self.initiatingPackageName = initiatingPackageName
+    self.originatingPackageName = originatingPackageName
+    self.updateOwnerPackageName = updateOwnerPackageName
+    self.packageSource = packageSource
   }
   @objc var installDateEpochMs: Int64
   @objc var lastUpdateDateEpochMs: Int64
   @objc var installSource: NativeInstallSource
   @objc var installerPackageName: NSString? = nil
+  @objc var initiatingPackageName: NSString? = nil
+  @objc var originatingPackageName: NSString? = nil
+  @objc var updateOwnerPackageName: NSString? = nil
+  @objc var packageSource: NSNumber? = nil
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
   static func fromSwift(_ pigeonVar_Class: NativeInstallInfo?) -> NativeInstallInfoBridge? {
@@ -465,6 +513,10 @@ struct NativeInstallInfo: Hashable, CustomStringConvertible {
       lastUpdateDateEpochMs: pigeonVar_Class!.lastUpdateDateEpochMs,
       installSource: pigeonVar_Class!.installSource,
       installerPackageName: pigeonVar_Class!.installerPackageName as NSString?,
+      initiatingPackageName: pigeonVar_Class!.initiatingPackageName as NSString?,
+      originatingPackageName: pigeonVar_Class!.originatingPackageName as NSString?,
+      updateOwnerPackageName: pigeonVar_Class!.updateOwnerPackageName as NSString?,
+      packageSource: MessagesPigeonInternal.isNullish(pigeonVar_Class!.packageSource) ? nil : NSNumber(value: pigeonVar_Class!.packageSource!.rawValue),
     )
   }
   func toSwift() -> NativeInstallInfo {
@@ -473,6 +525,10 @@ struct NativeInstallInfo: Hashable, CustomStringConvertible {
       lastUpdateDateEpochMs: lastUpdateDateEpochMs,
       installSource: installSource,
       installerPackageName: installerPackageName as String?,
+      initiatingPackageName: initiatingPackageName as String?,
+      originatingPackageName: originatingPackageName as String?,
+      updateOwnerPackageName: updateOwnerPackageName as String?,
+      packageSource: MessagesPigeonInternal.isNullish(packageSource) ? nil : NativePackageSource.init(rawValue: packageSource!.intValue),
     )
   }
 }
@@ -511,6 +567,8 @@ private class _PigeonFfiCodec {
       }
              else if (type == "NativeInstallSource") {
         return NativeInstallSource.init(rawValue: number.intValue)
+      }       else if (type == "NativePackageSource") {
+        return NativePackageSource.init(rawValue: number.intValue)
       }
       
       return number.int64Value
@@ -560,7 +618,7 @@ private class _PigeonFfiCodec {
     if let float64Array = value as? [Double] {
       return isObject ? MessagesPigeonTypedData(float64Array) : float64Array as NSArray
     }
-    if (value is Bool || value is Double || value is Int || value is Int64 || value is NativeInstallSource) {
+    if (value is Bool || value is Double || value is Int || value is Int64 || value is NativeInstallSource || value is NativePackageSource) {
       if (isObject) {
         return wrapNumber(number: value!)
       }
@@ -573,6 +631,8 @@ private class _PigeonFfiCodec {
       }
             else if (value is NativeInstallSource) {
         return (value as! NativeInstallSource).rawValue
+      }      else if (value is NativePackageSource) {
+        return (value as! NativePackageSource).rawValue
       }
     }
     if (value is [Any]) {
@@ -912,11 +972,15 @@ private struct MessagesPigeonInteropWriter {
 
   mutating func writeNativeInstallInfo(_ value: NativeInstallInfo) {
     writeByte(MessagesPigeonInteropCodec.typeList)
-    writeSize(4)
+    writeSize(8)
     writeValue(value.installDateEpochMs)
     writeValue(value.lastUpdateDateEpochMs)
     writeValue(value.installSource)
     writeValue(value.installerPackageName)
+    writeValue(value.initiatingPackageName)
+    writeValue(value.originatingPackageName)
+    writeValue(value.updateOwnerPackageName)
+    writeValue(value.packageSource)
   }
 
   mutating func writeCustomValue(_ value: Any, type valueType: Any.Type) -> Bool {
@@ -925,8 +989,13 @@ private struct MessagesPigeonInteropWriter {
       writeValue(Int64((value as! NativeInstallSource).rawValue))
       return true
     }
-    if valueType == NativeInstallInfo.self {
+    if valueType == NativePackageSource.self {
       writeByte(130)
+      writeValue(Int64((value as! NativePackageSource).rawValue))
+      return true
+    }
+    if valueType == NativeInstallInfo.self {
+      writeByte(131)
       writeNativeInstallInfo((value as! NativeInstallInfo))
       return true
     }
@@ -939,8 +1008,13 @@ private struct MessagesPigeonInteropWriter {
       writeValue(Int64(value.rawValue))
       return true
     }
-    if let value = value as? NativeInstallInfo {
+    if let value = value as? NativePackageSource {
       writeByte(130)
+      writeValue(Int64(value.rawValue))
+      return true
+    }
+    if let value = value as? NativeInstallInfo {
+      writeByte(131)
       writeNativeInstallInfo(value)
       return true
     }
@@ -1172,7 +1246,11 @@ private struct MessagesPigeonInteropReader {
       installDateEpochMs: read(Int64.self),
       lastUpdateDateEpochMs: read(Int64.self),
       installSource: read(NativeInstallSource.self),
-      installerPackageName: read(String?.self)
+      installerPackageName: read(String?.self),
+      initiatingPackageName: read(String?.self),
+      originatingPackageName: read(String?.self),
+      updateOwnerPackageName: read(String?.self),
+      packageSource: read(NativePackageSource?.self)
     )
   }
 
@@ -1182,6 +1260,9 @@ private struct MessagesPigeonInteropReader {
       guard let raw = readValue() as? Int64 else { return nil }
       return NativeInstallSource(rawValue: Int(raw))
     case 130:
+      guard let raw = readValue() as? Int64 else { return nil }
+      return NativePackageSource(rawValue: Int(raw))
+    case 131:
       return readNativeInstallInfo()
     default:
       preconditionFailure("Unsupported type: \(type)")

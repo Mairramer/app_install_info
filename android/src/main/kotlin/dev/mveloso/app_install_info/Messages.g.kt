@@ -268,12 +268,16 @@ enum class NativeInstallSource(val raw: Int) {
   AMAZON_APP_STORE(1),
   GALAXY_STORE(2),
   HUAWEI_APP_GALLERY(3),
-  APP_STORE(4),
-  MAC_APP_STORE(5),
-  TEST_FLIGHT(6),
-  SIDELOADED(7),
-  SIMULATOR(8),
-  UNKNOWN(9);
+  F_DROID(4),
+  XIAOMI_GET_APPS(5),
+  OPPO_APP_MARKET(6),
+  VIVO_APP_STORE(7),
+  APP_STORE(8),
+  MAC_APP_STORE(9),
+  TEST_FLIGHT(10),
+  SIDELOADED(11),
+  SIMULATOR(12),
+  UNKNOWN(13);
 
   @Keep
   companion object {
@@ -285,13 +289,35 @@ enum class NativeInstallSource(val raw: Int) {
   }
 }
 
+@Keep
+enum class NativePackageSource(val raw: Int) {
+  UNSPECIFIED(0),
+  OTHER(1),
+  STORE(2),
+  LOCAL_FILE(3),
+  DOWNLOADED_FILE(4);
+
+  @Keep
+  companion object {
+    private val pigeonValues = values()
+
+    fun ofRaw(raw: Int): NativePackageSource? {
+      return pigeonValues.getOrNull(raw)
+    }
+  }
+}
+
 /** Generated class from Pigeon that represents data sent in messages. */
 @Keep
 data class NativeInstallInfo (
   val installDateEpochMs: Long,
   val lastUpdateDateEpochMs: Long,
   val installSource: NativeInstallSource,
-  val installerPackageName: String? = null
+  val installerPackageName: String? = null,
+  val initiatingPackageName: String? = null,
+  val originatingPackageName: String? = null,
+  val updateOwnerPackageName: String? = null,
+  val packageSource: NativePackageSource? = null
 )
  {
   companion object {
@@ -300,7 +326,11 @@ data class NativeInstallInfo (
       val lastUpdateDateEpochMs = pigeonVar_list[1] as Long
       val installSource = pigeonVar_list[2] as NativeInstallSource
       val installerPackageName = pigeonVar_list[3] as String?
-      return NativeInstallInfo(installDateEpochMs, lastUpdateDateEpochMs, installSource, installerPackageName)
+      val initiatingPackageName = pigeonVar_list[4] as String?
+      val originatingPackageName = pigeonVar_list[5] as String?
+      val updateOwnerPackageName = pigeonVar_list[6] as String?
+      val packageSource = pigeonVar_list[7] as NativePackageSource?
+      return NativeInstallInfo(installDateEpochMs, lastUpdateDateEpochMs, installSource, installerPackageName, initiatingPackageName, originatingPackageName, updateOwnerPackageName, packageSource)
     }
   }
   fun toList(): List<Any?> {
@@ -309,6 +339,10 @@ data class NativeInstallInfo (
       lastUpdateDateEpochMs,
       installSource,
       installerPackageName,
+      initiatingPackageName,
+      originatingPackageName,
+      updateOwnerPackageName,
+      packageSource,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -319,7 +353,7 @@ data class NativeInstallInfo (
       return true
     }
     val other = other as NativeInstallInfo
-    return MessagesPigeonUtils.deepEquals(this.installDateEpochMs, other.installDateEpochMs) && MessagesPigeonUtils.deepEquals(this.lastUpdateDateEpochMs, other.lastUpdateDateEpochMs) && MessagesPigeonUtils.deepEquals(this.installSource, other.installSource) && MessagesPigeonUtils.deepEquals(this.installerPackageName, other.installerPackageName)
+    return MessagesPigeonUtils.deepEquals(this.installDateEpochMs, other.installDateEpochMs) && MessagesPigeonUtils.deepEquals(this.lastUpdateDateEpochMs, other.lastUpdateDateEpochMs) && MessagesPigeonUtils.deepEquals(this.installSource, other.installSource) && MessagesPigeonUtils.deepEquals(this.installerPackageName, other.installerPackageName) && MessagesPigeonUtils.deepEquals(this.initiatingPackageName, other.initiatingPackageName) && MessagesPigeonUtils.deepEquals(this.originatingPackageName, other.originatingPackageName) && MessagesPigeonUtils.deepEquals(this.updateOwnerPackageName, other.updateOwnerPackageName) && MessagesPigeonUtils.deepEquals(this.packageSource, other.packageSource)
   }
 
   override fun hashCode(): Int {
@@ -328,10 +362,14 @@ data class NativeInstallInfo (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.lastUpdateDateEpochMs)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.installSource)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.installerPackageName)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.initiatingPackageName)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.originatingPackageName)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.updateOwnerPackageName)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.packageSource)
     return result
   }
   override fun toString(): String {
-    return "NativeInstallInfo(installDateEpochMs=$installDateEpochMs, lastUpdateDateEpochMs=$lastUpdateDateEpochMs, installSource=$installSource, installerPackageName=$installerPackageName)"
+    return "NativeInstallInfo(installDateEpochMs=$installDateEpochMs, lastUpdateDateEpochMs=$lastUpdateDateEpochMs, installSource=$installSource, installerPackageName=$installerPackageName, initiatingPackageName=$initiatingPackageName, originatingPackageName=$originatingPackageName, updateOwnerPackageName=$updateOwnerPackageName, packageSource=$packageSource)"
   }
 }
 private open class MessagesPigeonCodec : StandardMessageCodec() {
@@ -343,6 +381,11 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
         }
       }
       130.toByte() -> {
+        (readValue(buffer) as Long?)?.let {
+          NativePackageSource.ofRaw(it.toInt())
+        }
+      }
+      131.toByte() -> {
         (readValue(buffer) as? List<Any?>)?.let {
           NativeInstallInfo.fromList(it)
         }
@@ -356,8 +399,12 @@ private open class MessagesPigeonCodec : StandardMessageCodec() {
         stream.write(129)
         writeValue(stream, value.raw.toLong())
       }
-      is NativeInstallInfo -> {
+      is NativePackageSource -> {
         stream.write(130)
+        writeValue(stream, value.raw.toLong())
+      }
+      is NativeInstallInfo -> {
+        stream.write(131)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)

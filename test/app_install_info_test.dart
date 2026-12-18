@@ -65,6 +65,10 @@ void main() {
             lastUpdateDateEpochMs: updateMs,
             installSource: NativeInstallSource.googlePlay,
             installerPackageName: 'com.android.vending',
+            initiatingPackageName: 'com.android.vending',
+            originatingPackageName: 'com.android.chrome',
+            updateOwnerPackageName: 'com.android.vending',
+            packageSource: NativePackageSource.store,
           ),
         ),
       );
@@ -75,13 +79,18 @@ void main() {
       expect(info.lastUpdateDate, DateTime.fromMillisecondsSinceEpoch(updateMs));
       expect(info.installSource, InstallSource.googlePlay);
       expect(info.installerPackageName, 'com.android.vending');
+      expect(info.initiatingPackageName, 'com.android.vending');
+      expect(info.originatingPackageName, 'com.android.chrome');
+      expect(info.updateOwnerPackageName, 'com.android.vending');
+      expect(info.packageSource, PackageSource.store);
       expect(info.isFromOfficialStore, isTrue);
+      expect(info.isFromAlternativeStore, isFalse);
       expect(info.hasBeenUpdated, isTrue);
       expect(info.isTestFlight, isFalse);
       expect(info.isSideloaded, isFalse);
     });
 
-    test('maps all NativeInstallSource values', () {
+    test('maps all NativeInstallSource and NativePackageSource values', () {
       for (final NativeInstallSource nativeSource in NativeInstallSource.values) {
         final platform = PigeonAppInstallInfo(
           hostApi: _FakeHostApi(
@@ -95,6 +104,22 @@ void main() {
 
         final AppInstallInfo info = platform.getInstallInfo();
         expect(info.installSource.name, nativeSource.name);
+      }
+
+      for (final NativePackageSource nativePackageSource in NativePackageSource.values) {
+        final platform = PigeonAppInstallInfo(
+          hostApi: _FakeHostApi(
+            response: NativeInstallInfo(
+              installDateEpochMs: 1700000000000,
+              lastUpdateDateEpochMs: 1700000000000,
+              installSource: NativeInstallSource.sideloaded,
+              packageSource: nativePackageSource,
+            ),
+          ),
+        );
+
+        final AppInstallInfo info = platform.getInstallInfo();
+        expect(info.packageSource?.name, nativePackageSource.name);
       }
     });
 
@@ -131,17 +156,83 @@ void main() {
       expect(info.isFromOfficialStore, isTrue);
     });
 
-    test('isOfficialStore is true only for official stores', () {
+    test('isOfficialStore and isAlternativeStore classify stores accurately', () {
       expect(InstallSource.googlePlay.isOfficialStore, isTrue);
       expect(InstallSource.appStore.isOfficialStore, isTrue);
       expect(InstallSource.macAppStore.isOfficialStore, isTrue);
       expect(InstallSource.testFlight.isOfficialStore, isFalse);
       expect(InstallSource.sideloaded.isOfficialStore, isFalse);
       expect(InstallSource.simulator.isOfficialStore, isFalse);
-      expect(InstallSource.amazonAppStore.isOfficialStore, isFalse);
-      expect(InstallSource.galaxyStore.isOfficialStore, isFalse);
-      expect(InstallSource.huaweiAppGallery.isOfficialStore, isFalse);
       expect(InstallSource.unknown.isOfficialStore, isFalse);
+
+      for (final InstallSource source in [
+        InstallSource.amazonAppStore,
+        InstallSource.galaxyStore,
+        InstallSource.huaweiAppGallery,
+        InstallSource.fDroid,
+        InstallSource.xiaomiGetApps,
+        InstallSource.oppoAppMarket,
+        InstallSource.vivoAppStore,
+      ]) {
+        expect(source.isOfficialStore, isFalse, reason: '${source.name} is not official');
+        expect(source.isAlternativeStore, isTrue, reason: '${source.name} is alternative');
+      }
+    });
+
+    test('hasBeenUpdated applies tolerance against initial install jitter', () {
+      final installDate = DateTime.utc(2026);
+      final DateTime slightlyLater = installDate.add(const Duration(seconds: 3));
+      final DateTime laterUpdate = installDate.add(const Duration(seconds: 10));
+
+      final fresh = AppInstallInfo(
+        installDate: installDate,
+        lastUpdateDate: slightlyLater,
+        installSource: InstallSource.appStore,
+      );
+      final updated = AppInstallInfo(
+        installDate: installDate,
+        lastUpdateDate: laterUpdate,
+        installSource: InstallSource.appStore,
+      );
+
+      expect(fresh.hasBeenUpdated, isFalse);
+      expect(updated.hasBeenUpdated, isTrue);
+    });
+
+    test('timeSinceLastUpdate, isInstalledForAtLeast, and isUpdatedWithin work', () {
+      final installDate = DateTime.utc(2026);
+      final lastUpdateDate = DateTime.utc(2026, 1, 8);
+      final now = DateTime.utc(2026, 1, 11);
+      final info = AppInstallInfo(
+        installDate: installDate,
+        lastUpdateDate: lastUpdateDate,
+        installSource: InstallSource.googlePlay,
+      );
+
+      expect(info.timeSinceLastUpdate(now), const Duration(days: 3));
+      expect(info.isInstalledForAtLeast(const Duration(days: 10), now: now), isTrue);
+      expect(info.isInstalledForAtLeast(const Duration(days: 11), now: now), isFalse);
+      expect(info.isUpdatedWithin(const Duration(days: 3), now: now), isTrue);
+      expect(info.isUpdatedWithin(const Duration(days: 2), now: now), isFalse);
+    });
+
+    test('toJson and fromJson round-trip all fields', () {
+      final original = AppInstallInfo(
+        installDate: DateTime.fromMillisecondsSinceEpoch(1700000000000),
+        lastUpdateDate: DateTime.fromMillisecondsSinceEpoch(1710000000000),
+        installSource: InstallSource.fDroid,
+        installerPackageName: 'org.fdroid.fdroid',
+        initiatingPackageName: 'org.fdroid.fdroid',
+        originatingPackageName: 'org.mozilla.firefox',
+        updateOwnerPackageName: 'org.fdroid.fdroid',
+        packageSource: PackageSource.store,
+      );
+
+      final Map<String, Object?> json = original.toJson();
+      final restored = AppInstallInfo.fromJson(json);
+
+      expect(restored, equals(original));
+      expect(restored.hashCode, equals(original.hashCode));
     });
   });
 }

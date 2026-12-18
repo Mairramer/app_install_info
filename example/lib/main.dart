@@ -63,16 +63,44 @@ class _MyAppState extends State<MyApp> {
                       subtitle: Text(info.installSource.name),
                     ),
                     ListTile(
+                      title: const Text('Package Source'),
+                      subtitle: Text(info.packageSource?.name ?? 'N/A'),
+                    ),
+                    ListTile(
                       title: const Text('Installer Package'),
                       subtitle: Text(info.installerPackageName ?? 'N/A'),
+                    ),
+                    ListTile(
+                      title: const Text('Initiating Package'),
+                      subtitle: Text(info.initiatingPackageName ?? 'N/A'),
+                    ),
+                    ListTile(
+                      title: const Text('Originating Package'),
+                      subtitle: Text(info.originatingPackageName ?? 'N/A'),
+                    ),
+                    ListTile(
+                      title: const Text('Update Owner Package'),
+                      subtitle: Text(info.updateOwnerPackageName ?? 'N/A'),
                     ),
                     ListTile(
                       title: const Text('Install Age'),
                       subtitle: Text('${info.installAge().inDays} days'),
                     ),
                     ListTile(
+                      title: const Text('Time Since Last Update'),
+                      subtitle: Text('${info.timeSinceLastUpdate().inDays} days'),
+                    ),
+                    ListTile(
+                      title: const Text('Has Been Updated'),
+                      subtitle: Text('${info.hasBeenUpdated}'),
+                    ),
+                    ListTile(
                       title: const Text('Official Store'),
                       subtitle: Text('${info.isFromOfficialStore}'),
+                    ),
+                    ListTile(
+                      title: const Text('Alternative Store'),
+                      subtitle: Text('${info.isFromAlternativeStore}'),
                     ),
                   ],
                 ),

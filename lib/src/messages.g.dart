@@ -104,6 +104,10 @@ enum NativeInstallSource {
   amazonAppStore,
   galaxyStore,
   huaweiAppGallery,
+  fDroid,
+  xiaomiGetApps,
+  oppoAppMarket,
+  vivoAppStore,
   appStore,
   macAppStore,
   testFlight,
@@ -112,12 +116,18 @@ enum NativeInstallSource {
   unknown,
 }
 
+enum NativePackageSource { unspecified, other, store, localFile, downloadedFile }
+
 class NativeInstallInfo {
   NativeInstallInfo({
     required this.installDateEpochMs,
     required this.lastUpdateDateEpochMs,
     required this.installSource,
     this.installerPackageName,
+    this.initiatingPackageName,
+    this.originatingPackageName,
+    this.updateOwnerPackageName,
+    this.packageSource,
   });
 
   int installDateEpochMs;
@@ -128,12 +138,24 @@ class NativeInstallInfo {
 
   String? installerPackageName;
 
+  String? initiatingPackageName;
+
+  String? originatingPackageName;
+
+  String? updateOwnerPackageName;
+
+  NativePackageSource? packageSource;
+
   List<Object?> _toList() {
     return <Object?>[
       installDateEpochMs,
       lastUpdateDateEpochMs,
       installSource,
       installerPackageName,
+      initiatingPackageName,
+      originatingPackageName,
+      updateOwnerPackageName,
+      packageSource,
     ];
   }
 
@@ -148,6 +170,10 @@ class NativeInstallInfo {
       lastUpdateDateEpochMs: result[1]! as int,
       installSource: result[2]! as NativeInstallSource,
       installerPackageName: result[3] as String?,
+      initiatingPackageName: result[4] as String?,
+      originatingPackageName: result[5] as String?,
+      updateOwnerPackageName: result[6] as String?,
+      packageSource: result[7] as NativePackageSource?,
     );
   }
 
@@ -163,7 +189,11 @@ class NativeInstallInfo {
     return _deepEquals(installDateEpochMs, other.installDateEpochMs) &&
         _deepEquals(lastUpdateDateEpochMs, other.lastUpdateDateEpochMs) &&
         _deepEquals(installSource, other.installSource) &&
-        _deepEquals(installerPackageName, other.installerPackageName);
+        _deepEquals(installerPackageName, other.installerPackageName) &&
+        _deepEquals(initiatingPackageName, other.initiatingPackageName) &&
+        _deepEquals(originatingPackageName, other.originatingPackageName) &&
+        _deepEquals(updateOwnerPackageName, other.updateOwnerPackageName) &&
+        _deepEquals(packageSource, other.packageSource);
   }
 
   @override
@@ -172,7 +202,7 @@ class NativeInstallInfo {
 
   @override
   String toString() {
-    return 'NativeInstallInfo(installDateEpochMs: $installDateEpochMs, lastUpdateDateEpochMs: $lastUpdateDateEpochMs, installSource: $installSource, installerPackageName: $installerPackageName)';
+    return 'NativeInstallInfo(installDateEpochMs: $installDateEpochMs, lastUpdateDateEpochMs: $lastUpdateDateEpochMs, installSource: $installSource, installerPackageName: $installerPackageName, initiatingPackageName: $initiatingPackageName, originatingPackageName: $originatingPackageName, updateOwnerPackageName: $updateOwnerPackageName, packageSource: $packageSource)';
   }
 }
 
@@ -186,8 +216,11 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is NativeInstallSource) {
       buffer.putUint8(129);
       writeValue(buffer, value.index);
-    } else if (value is NativeInstallInfo) {
+    } else if (value is NativePackageSource) {
       buffer.putUint8(130);
+      writeValue(buffer, value.index);
+    } else if (value is NativeInstallInfo) {
+      buffer.putUint8(131);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -201,6 +234,9 @@ class _PigeonCodec extends StandardMessageCodec {
         final value = readValue(buffer) as int?;
         return value == null ? null : NativeInstallSource.values[value];
       case 130:
+        final value = readValue(buffer) as int?;
+        return value == null ? null : NativePackageSource.values[value];
+      case 131:
         return NativeInstallInfo.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);

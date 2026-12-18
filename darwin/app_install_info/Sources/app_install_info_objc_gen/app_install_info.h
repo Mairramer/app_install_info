@@ -417,11 +417,15 @@ SWIFT_ENUM_FWD_DECL(NSInteger, NativeInstallSource)
 /// Generated bridge class from Pigeon that moves data from Swift to Objective-C.
 SWIFT_CLASS("_TtC16app_install_info23NativeInstallInfoBridge")
 @interface NativeInstallInfoBridge : NSObject
-- (nonnull instancetype)initWithInstallDateEpochMs:(int64_t)installDateEpochMs lastUpdateDateEpochMs:(int64_t)lastUpdateDateEpochMs installSource:(enum NativeInstallSource)installSource installerPackageName:(NSString * _Nullable)installerPackageName OBJC_DESIGNATED_INITIALIZER;
+- (nonnull instancetype)initWithInstallDateEpochMs:(int64_t)installDateEpochMs lastUpdateDateEpochMs:(int64_t)lastUpdateDateEpochMs installSource:(enum NativeInstallSource)installSource installerPackageName:(NSString * _Nullable)installerPackageName initiatingPackageName:(NSString * _Nullable)initiatingPackageName originatingPackageName:(NSString * _Nullable)originatingPackageName updateOwnerPackageName:(NSString * _Nullable)updateOwnerPackageName packageSource:(NSNumber * _Nullable)packageSource OBJC_DESIGNATED_INITIALIZER;
 @property (nonatomic) int64_t installDateEpochMs;
 @property (nonatomic) int64_t lastUpdateDateEpochMs;
 @property (nonatomic) enum NativeInstallSource installSource;
 @property (nonatomic, strong) NSString * _Nullable installerPackageName;
+@property (nonatomic, strong) NSString * _Nullable initiatingPackageName;
+@property (nonatomic, strong) NSString * _Nullable originatingPackageName;
+@property (nonatomic, strong) NSString * _Nullable updateOwnerPackageName;
+@property (nonatomic, strong) NSNumber * _Nullable packageSource;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
@@ -431,12 +435,24 @@ typedef SWIFT_ENUM(NSInteger, NativeInstallSource, closed) {
   NativeInstallSourceAmazonAppStore = 1,
   NativeInstallSourceGalaxyStore = 2,
   NativeInstallSourceHuaweiAppGallery = 3,
-  NativeInstallSourceAppStore = 4,
-  NativeInstallSourceMacAppStore = 5,
-  NativeInstallSourceTestFlight = 6,
-  NativeInstallSourceSideloaded = 7,
-  NativeInstallSourceSimulator = 8,
-  NativeInstallSourceUnknown = 9,
+  NativeInstallSourceFDroid = 4,
+  NativeInstallSourceXiaomiGetApps = 5,
+  NativeInstallSourceOppoAppMarket = 6,
+  NativeInstallSourceVivoAppStore = 7,
+  NativeInstallSourceAppStore = 8,
+  NativeInstallSourceMacAppStore = 9,
+  NativeInstallSourceTestFlight = 10,
+  NativeInstallSourceSideloaded = 11,
+  NativeInstallSourceSimulator = 12,
+  NativeInstallSourceUnknown = 13,
+};
+
+typedef SWIFT_ENUM(NSInteger, NativePackageSource, closed) {
+  NativePackageSourceUnspecified = 0,
+  NativePackageSourceOther = 1,
+  NativePackageSourceStore = 2,
+  NativePackageSourceLocalFile = 3,
+  NativePackageSourceDownloadedFile = 4,
 };
 
 /// Error class for passing custom error details to Dart side.

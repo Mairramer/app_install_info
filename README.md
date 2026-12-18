@@ -16,13 +16,22 @@ import 'package:app_install_info/app_install_info.dart';
 
 final info = AppInstallInfo.get();
 
-print(info.installDate);          // 2026-01-10 14:22:00.000
-print(info.lastUpdateDate);       // 2026-12-01 09:15:00.000
-print(info.installSource);        // InstallSource.googlePlay / .appStore / .testFlight / ...
-print(info.installerPackageName); // e.g. 'com.android.vending' on Android, null on Apple platforms
-print(info.installAge.inDays);    // Days since first install
-print(info.isFromOfficialStore);  // true for Play Store, App Store, or Mac App Store
-print(info.hasBeenUpdated);       // true if lastUpdateDate > installDate
+print(info.installDate);             // 2026-01-10 14:22:00.000
+print(info.lastUpdateDate);          // 2026-12-01 09:15:00.000
+print(info.installSource);           // InstallSource.googlePlay / .appStore / .testFlight / ...
+print(info.packageSource);           // PackageSource.store / .downloadedFile / ... (Android 13+)
+print(info.installerPackageName);    // e.g. 'com.android.vending' on Android, null on Apple platforms
+print(info.initiatingPackageName);   // Android API 30+
+print(info.originatingPackageName);  // Android API 30+
+print(info.updateOwnerPackageName);  // Android API 34+
+print(info.installAge().inDays);     // Days since first install
+print(info.timeSinceLastUpdate());   // Duration since last update
+print(info.isInstalledForAtLeast(const Duration(days: 7)));
+print(info.isUpdatedWithin(const Duration(days: 1)));
+print(info.isFromOfficialStore);     // true for Play Store, App Store, or Mac App Store
+print(info.isFromAlternativeStore);  // true for Amazon, Galaxy, Huawei, F-Droid, Xiaomi, OPPO, Vivo
+print(info.hasBeenUpdated);          // true if lastUpdateDate > installDate (+5s tolerance)
+print(info.toJson());                // JSON-compatible Map<String, Object?>
 ```
 
 ## How It Works

@@ -118,6 +118,7 @@ class _PigeonJniCodec {
 
   static final JClass _classNativeInstallInfo = jni_bridge.NativeInstallInfo.type.jClass;
   static final JClass _classNativeInstallSource = jni_bridge.NativeInstallSource.type.jClass;
+  static final JClass _classNativePackageSource = jni_bridge.NativePackageSource.type.jClass;
   static Object? readValue(JObject? value) {
     if (value == null) {
       return null;
@@ -167,6 +168,10 @@ class _PigeonJniCodec {
     } else if (value.isInstanceOf(_classNativeInstallSource)) {
       return PigeonInternalNativeInstallSourceNativeInterop.fromJni(
         value as jni_bridge.NativeInstallSource,
+      );
+    } else if (value.isInstanceOf(_classNativePackageSource)) {
+      return PigeonInternalNativePackageSourceNativeInterop.fromJni(
+        value as jni_bridge.NativePackageSource,
       );
     } else {
       throw ArgumentError.value(value);
@@ -223,6 +228,8 @@ class _PigeonJniCodec {
       return value.toJni() as T;
     } else if (value is NativeInstallSource) {
       return value.toJni() as T;
+    } else if (value is NativePackageSource) {
+      return value.toJni() as T;
     } else {
       throw ArgumentError.value(value);
     }
@@ -271,6 +278,8 @@ class _PigeonFfiCodec {
         return numValue.boolValue;
       } else if (type == NativeInstallSource) {
         return PigeonInternalNativeInstallSourceNativeInterop.fromNSNumber(numValue);
+      } else if (type == NativePackageSource) {
+        return PigeonInternalNativePackageSourceNativeInterop.fromNSNumber(numValue);
       }
 
       return numValue.longValue;
@@ -464,6 +473,8 @@ Object? _convertNumberWrapperToDart(ffi_bridge.MessagesNumberWrapper value) {
       return value.number.boolValue;
     case 4:
       return PigeonInternalNativeInstallSourceNativeInterop.fromNSNumber(value.number);
+    case 5:
+      return PigeonInternalNativePackageSourceNativeInterop.fromNSNumber(value.number);
     default:
       throw ArgumentError.value(value);
   }
@@ -488,6 +499,8 @@ ffi_bridge.MessagesNumberWrapper _convertToFfiNumberWrapper(Object value) {
       );
     case NativeInstallSource _:
       return ffi_bridge.MessagesNumberWrapper.alloc().initWithNumber(value.toNSNumber(), type: 4);
+    case NativePackageSource _:
+      return ffi_bridge.MessagesNumberWrapper.alloc().initWithNumber(value.toNSNumber(), type: 5);
     default:
       throw ArgumentError.value(value);
   }
@@ -575,6 +588,24 @@ extension PigeonInternalNativeInstallSourceNativeInterop on NativeInstallSource 
   }
 }
 
+extension PigeonInternalNativePackageSourceNativeInterop on NativePackageSource {
+  jni_bridge.NativePackageSource toJni() {
+    return jni_bridge.NativePackageSource.Companion.ofRaw(index)!;
+  }
+
+  static NativePackageSource? fromJni(jni_bridge.NativePackageSource? jniEnum) {
+    return jniEnum == null ? null : NativePackageSource.values[jniEnum.raw];
+  }
+
+  NSNumber toNSNumber() {
+    return NSNumber.alloc().initWithLong(index);
+  }
+
+  static NativePackageSource? fromNSNumber(NSNumber? ffiEnum) {
+    return ffiEnum == null ? null : NativePackageSource.values[ffiEnum.intValue];
+  }
+}
+
 extension PigeonInternalNativeInstallInfoNativeInterop on NativeInstallInfo {
   jni_bridge.NativeInstallInfo toJni() {
     return jni_bridge.NativeInstallInfo(
@@ -582,6 +613,10 @@ extension PigeonInternalNativeInstallInfoNativeInterop on NativeInstallInfo {
       lastUpdateDateEpochMs,
       installSource.toJni(),
       _PigeonJniCodec.writeValue<JString?>(installerPackageName),
+      _PigeonJniCodec.writeValue<JString?>(initiatingPackageName),
+      _PigeonJniCodec.writeValue<JString?>(originatingPackageName),
+      _PigeonJniCodec.writeValue<JString?>(updateOwnerPackageName),
+      packageSource?.toJni(),
     );
   }
 
@@ -597,6 +632,18 @@ extension PigeonInternalNativeInstallInfoNativeInterop on NativeInstallInfo {
             installerPackageName: jniClass.installerPackageName?.toDartString(
               releaseOriginal: true,
             ),
+            initiatingPackageName: jniClass.initiatingPackageName?.toDartString(
+              releaseOriginal: true,
+            ),
+            originatingPackageName: jniClass.originatingPackageName?.toDartString(
+              releaseOriginal: true,
+            ),
+            updateOwnerPackageName: jniClass.updateOwnerPackageName?.toDartString(
+              releaseOriginal: true,
+            ),
+            packageSource: PigeonInternalNativePackageSourceNativeInterop.fromJni(
+              jniClass.packageSource,
+            ),
           );
   }
 
@@ -606,6 +653,10 @@ extension PigeonInternalNativeInstallInfoNativeInterop on NativeInstallInfo {
       lastUpdateDateEpochMs: lastUpdateDateEpochMs,
       installSource: ffi_bridge.NativeInstallSource.values[installSource.index],
       installerPackageName: _PigeonFfiCodec.writeValue<NSString?>(installerPackageName),
+      initiatingPackageName: _PigeonFfiCodec.writeValue<NSString?>(initiatingPackageName),
+      originatingPackageName: _PigeonFfiCodec.writeValue<NSString?>(originatingPackageName),
+      updateOwnerPackageName: _PigeonFfiCodec.writeValue<NSString?>(updateOwnerPackageName),
+      packageSource: _PigeonFfiCodec.writeValue<NSNumber?>(packageSource?.index),
     );
   }
 
@@ -617,6 +668,12 @@ extension PigeonInternalNativeInstallInfoNativeInterop on NativeInstallInfo {
             lastUpdateDateEpochMs: ffiClass.lastUpdateDateEpochMs,
             installSource: NativeInstallSource.values[ffiClass.installSource.index],
             installerPackageName: ffiClass.installerPackageName?.toDartString(),
+            initiatingPackageName: ffiClass.initiatingPackageName?.toDartString(),
+            originatingPackageName: ffiClass.originatingPackageName?.toDartString(),
+            updateOwnerPackageName: ffiClass.updateOwnerPackageName?.toDartString(),
+            packageSource: ffiClass.packageSource == null
+                ? null
+                : NativePackageSource.values[ffiClass.packageSource!.longValue],
           );
   }
 }

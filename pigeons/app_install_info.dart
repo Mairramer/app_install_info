@@ -19,6 +19,10 @@ enum NativeInstallSource {
   amazonAppStore,
   galaxyStore,
   huaweiAppGallery,
+  fDroid,
+  xiaomiGetApps,
+  oppoAppMarket,
+  vivoAppStore,
   appStore,
   macAppStore,
   testFlight,
@@ -27,18 +31,28 @@ enum NativeInstallSource {
   unknown,
 }
 
+enum NativePackageSource { unspecified, other, store, localFile, downloadedFile }
+
 class NativeInstallInfo {
   NativeInstallInfo({
     required this.installDateEpochMs,
     required this.lastUpdateDateEpochMs,
     required this.installSource,
     this.installerPackageName,
+    this.initiatingPackageName,
+    this.originatingPackageName,
+    this.updateOwnerPackageName,
+    this.packageSource,
   });
 
   final int installDateEpochMs;
   final int lastUpdateDateEpochMs;
   final NativeInstallSource installSource;
   final String? installerPackageName;
+  final String? initiatingPackageName;
+  final String? originatingPackageName;
+  final String? updateOwnerPackageName;
+  final NativePackageSource? packageSource;
 }
 
 @HostApi()

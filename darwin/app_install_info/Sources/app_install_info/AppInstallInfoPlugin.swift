@@ -61,7 +61,11 @@ public class AppInstallInfoPlugin: NSObject, FlutterPlugin, AppInstallInfoHostAp
             installDateEpochMs: Int64(installDate.timeIntervalSince1970 * 1000),
             lastUpdateDateEpochMs: Int64(lastUpdateDate.timeIntervalSince1970 * 1000),
             installSource: installSource,
-            installerPackageName: nil
+            installerPackageName: nil,
+            initiatingPackageName: nil,
+            originatingPackageName: nil,
+            updateOwnerPackageName: nil,
+            packageSource: nil
         )
     }
 

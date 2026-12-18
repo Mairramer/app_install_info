@@ -382,24 +382,43 @@ extension type NativeInstallInfoBridge._(objc.ObjCObject object$)
 }
 
 extension NativeInstallInfoBridge$Methods on NativeInstallInfoBridge {
-  /// initWithInstallDateEpochMs:lastUpdateDateEpochMs:installSource:installerPackageName:
+  /// initWithInstallDateEpochMs:lastUpdateDateEpochMs:installSource:installerPackageName:initiatingPackageName:originatingPackageName:updateOwnerPackageName:packageSource:
   NativeInstallInfoBridge initWithInstallDateEpochMs(
     int installDateEpochMs, {
     required int lastUpdateDateEpochMs,
     required NativeInstallSource installSource,
     objc.NSString? installerPackageName,
+    objc.NSString? initiatingPackageName,
+    objc.NSString? originatingPackageName,
+    objc.NSString? updateOwnerPackageName,
+    objc.NSNumber? packageSource,
   }) {
     final _$$ref = object$.ref;
     final _$$ref$1 = installerPackageName?.ref;
-    final $ret = _objc_msgSend_1bmehmw(
+    final _$$ref$2 = initiatingPackageName?.ref;
+    final _$$ref$3 = originatingPackageName?.ref;
+    final _$$ref$4 = updateOwnerPackageName?.ref;
+    final _$$ref$5 = packageSource?.ref;
+    final $ret = _objc_msgSend_19cpjwg(
       _$$ref.retainAndReturnPointer(),
-      _sel_initWithInstallDateEpochMs_lastUpdateDateEpochMs_installSource_installerPackageName_,
+      _sel_initWithInstallDateEpochMs_lastUpdateDateEpochMs_installSource_installerPackageName_initiatingPackageName_originatingPackageName_updateOwnerPackageName_packageSource_,
       installDateEpochMs,
       lastUpdateDateEpochMs,
       installSource.value,
       _$$ref$1?.pointer ?? ffi.nullptr,
+      _$$ref$2?.pointer ?? ffi.nullptr,
+      _$$ref$3?.pointer ?? ffi.nullptr,
+      _$$ref$4?.pointer ?? ffi.nullptr,
+      _$$ref$5?.pointer ?? ffi.nullptr,
     );
     return NativeInstallInfoBridge.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// initiatingPackageName
+  objc.NSString? get initiatingPackageName {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_initiatingPackageName);
+    return $ret.address == 0 ? null : objc.NSString.fromPointer($ret, retain: true, release: true);
   }
 
   /// installDateEpochMs
@@ -426,6 +445,31 @@ extension NativeInstallInfoBridge$Methods on NativeInstallInfoBridge {
   int get lastUpdateDateEpochMs {
     final _$$ref = object$.ref;
     return _objc_msgSend_pysgoz(_$$ref.pointer, _sel_lastUpdateDateEpochMs);
+  }
+
+  /// originatingPackageName
+  objc.NSString? get originatingPackageName {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_originatingPackageName);
+    return $ret.address == 0 ? null : objc.NSString.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// packageSource
+  objc.NSNumber? get packageSource {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_packageSource);
+    return $ret.address == 0 ? null : objc.NSNumber.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// setInitiatingPackageName:
+  set initiatingPackageName(objc.NSString? value) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = value?.ref;
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_setInitiatingPackageName_,
+      _$$ref$1?.pointer ?? ffi.nullptr,
+    );
   }
 
   /// setInstallDateEpochMs:
@@ -456,6 +500,42 @@ extension NativeInstallInfoBridge$Methods on NativeInstallInfoBridge {
     final _$$ref = object$.ref;
     _objc_msgSend_17gvxvj(_$$ref.pointer, _sel_setLastUpdateDateEpochMs_, value);
   }
+
+  /// setOriginatingPackageName:
+  set originatingPackageName(objc.NSString? value) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = value?.ref;
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_setOriginatingPackageName_,
+      _$$ref$1?.pointer ?? ffi.nullptr,
+    );
+  }
+
+  /// setPackageSource:
+  set packageSource(objc.NSNumber? value) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = value?.ref;
+    _objc_msgSend_xtuoz7(_$$ref.pointer, _sel_setPackageSource_, _$$ref$1?.pointer ?? ffi.nullptr);
+  }
+
+  /// setUpdateOwnerPackageName:
+  set updateOwnerPackageName(objc.NSString? value) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = value?.ref;
+    _objc_msgSend_xtuoz7(
+      _$$ref.pointer,
+      _sel_setUpdateOwnerPackageName_,
+      _$$ref$1?.pointer ?? ffi.nullptr,
+    );
+  }
+
+  /// updateOwnerPackageName
+  objc.NSString? get updateOwnerPackageName {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_updateOwnerPackageName);
+    return $ret.address == 0 ? null : objc.NSString.fromPointer($ret, retain: true, release: true);
+  }
 }
 
 enum NativeInstallSource {
@@ -463,12 +543,16 @@ enum NativeInstallSource {
   NativeInstallSourceAmazonAppStore(1),
   NativeInstallSourceGalaxyStore(2),
   NativeInstallSourceHuaweiAppGallery(3),
-  NativeInstallSourceAppStore(4),
-  NativeInstallSourceMacAppStore(5),
-  NativeInstallSourceTestFlight(6),
-  NativeInstallSourceSideloaded(7),
-  NativeInstallSourceSimulator(8),
-  NativeInstallSourceUnknown(9);
+  NativeInstallSourceFDroid(4),
+  NativeInstallSourceXiaomiGetApps(5),
+  NativeInstallSourceOppoAppMarket(6),
+  NativeInstallSourceVivoAppStore(7),
+  NativeInstallSourceAppStore(8),
+  NativeInstallSourceMacAppStore(9),
+  NativeInstallSourceTestFlight(10),
+  NativeInstallSourceSideloaded(11),
+  NativeInstallSourceSimulator(12),
+  NativeInstallSourceUnknown(13);
 
   final int value;
   const NativeInstallSource(this.value);
@@ -478,13 +562,37 @@ enum NativeInstallSource {
     1 => NativeInstallSourceAmazonAppStore,
     2 => NativeInstallSourceGalaxyStore,
     3 => NativeInstallSourceHuaweiAppGallery,
-    4 => NativeInstallSourceAppStore,
-    5 => NativeInstallSourceMacAppStore,
-    6 => NativeInstallSourceTestFlight,
-    7 => NativeInstallSourceSideloaded,
-    8 => NativeInstallSourceSimulator,
-    9 => NativeInstallSourceUnknown,
+    4 => NativeInstallSourceFDroid,
+    5 => NativeInstallSourceXiaomiGetApps,
+    6 => NativeInstallSourceOppoAppMarket,
+    7 => NativeInstallSourceVivoAppStore,
+    8 => NativeInstallSourceAppStore,
+    9 => NativeInstallSourceMacAppStore,
+    10 => NativeInstallSourceTestFlight,
+    11 => NativeInstallSourceSideloaded,
+    12 => NativeInstallSourceSimulator,
+    13 => NativeInstallSourceUnknown,
     _ => throw ArgumentError('Unknown value for NativeInstallSource: $value'),
+  };
+}
+
+enum NativePackageSource {
+  NativePackageSourceUnspecified(0),
+  NativePackageSourceOther(1),
+  NativePackageSourceStore(2),
+  NativePackageSourceLocalFile(3),
+  NativePackageSourceDownloadedFile(4);
+
+  final int value;
+  const NativePackageSource(this.value);
+
+  static NativePackageSource fromValue(int value) => switch (value) {
+    0 => NativePackageSourceUnspecified,
+    1 => NativePackageSourceOther,
+    2 => NativePackageSourceStore,
+    3 => NativePackageSourceLocalFile,
+    4 => NativePackageSourceDownloadedFile,
+    _ => throw ArgumentError('Unknown value for NativePackageSource: $value'),
   };
 }
 
@@ -710,6 +818,37 @@ final _objc_msgSend_17gvxvj = objc.msgSendPointer
     .asFunction<
       void Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<objc.ObjCSelector>, int)
     >();
+final _objc_msgSend_19cpjwg = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Int64,
+          ffi.Int64,
+          ffi.Long,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
+        int,
+        int,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+      )
+    >();
 final _objc_msgSend_19nvye5 = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -724,29 +863,6 @@ final _objc_msgSend_19nvye5 = objc.msgSendPointer
       bool Function(
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
-        ffi.Pointer<objc.ObjCObjectImpl>,
-      )
-    >();
-final _objc_msgSend_1bmehmw = objc.msgSendPointer
-    .cast<
-      ffi.NativeFunction<
-        ffi.Pointer<objc.ObjCObjectImpl> Function(
-          ffi.Pointer<objc.ObjCObjectImpl>,
-          ffi.Pointer<objc.ObjCSelector>,
-          ffi.Int64,
-          ffi.Int64,
-          ffi.Long,
-          ffi.Pointer<objc.ObjCObjectImpl>,
-        )
-      >
-    >()
-    .asFunction<
-      ffi.Pointer<objc.ObjCObjectImpl> Function(
-        ffi.Pointer<objc.ObjCObjectImpl>,
-        ffi.Pointer<objc.ObjCSelector>,
-        int,
-        int,
-        int,
         ffi.Pointer<objc.ObjCObjectImpl>,
       )
     >();
@@ -925,11 +1041,12 @@ late final _sel_hash = objc.registerName("hash");
 late final _sel_init = objc.registerName("init");
 late final _sel_initWithCode_message_details_ = objc.registerName("initWithCode:message:details:");
 late final _sel_initWithData_type_ = objc.registerName("initWithData:type:");
-late final _sel_initWithInstallDateEpochMs_lastUpdateDateEpochMs_installSource_installerPackageName_ =
+late final _sel_initWithInstallDateEpochMs_lastUpdateDateEpochMs_installSource_installerPackageName_initiatingPackageName_originatingPackageName_updateOwnerPackageName_packageSource_ =
     objc.registerName(
-      "initWithInstallDateEpochMs:lastUpdateDateEpochMs:installSource:installerPackageName:",
+      "initWithInstallDateEpochMs:lastUpdateDateEpochMs:installSource:installerPackageName:initiatingPackageName:originatingPackageName:updateOwnerPackageName:packageSource:",
     );
 late final _sel_initWithNumber_type_ = objc.registerName("initWithNumber:type:");
+late final _sel_initiatingPackageName = objc.registerName("initiatingPackageName");
 late final _sel_installDateEpochMs = objc.registerName("installDateEpochMs");
 late final _sel_installSource = objc.registerName("installSource");
 late final _sel_installerPackageName = objc.registerName("installerPackageName");
@@ -939,19 +1056,26 @@ late final _sel_lastUpdateDateEpochMs = objc.registerName("lastUpdateDateEpochMs
 late final _sel_message = objc.registerName("message");
 late final _sel_new = objc.registerName("new");
 late final _sel_number = objc.registerName("number");
+late final _sel_originatingPackageName = objc.registerName("originatingPackageName");
+late final _sel_packageSource = objc.registerName("packageSource");
 late final _sel_pigeonEngineKeyOf_ = objc.registerName("pigeonEngineKeyOf:");
 late final _sel_pigeonResolveInstanceWithEngineId_affinityKey_name_ = objc.registerName(
   "pigeonResolveInstanceWithEngineId:affinityKey:name:",
 );
 late final _sel_setCode_ = objc.registerName("setCode:");
 late final _sel_setDetails_ = objc.registerName("setDetails:");
+late final _sel_setInitiatingPackageName_ = objc.registerName("setInitiatingPackageName:");
 late final _sel_setInstallDateEpochMs_ = objc.registerName("setInstallDateEpochMs:");
 late final _sel_setInstallSource_ = objc.registerName("setInstallSource:");
 late final _sel_setInstallerPackageName_ = objc.registerName("setInstallerPackageName:");
 late final _sel_setLastUpdateDateEpochMs_ = objc.registerName("setLastUpdateDateEpochMs:");
 late final _sel_setMessage_ = objc.registerName("setMessage:");
 late final _sel_setNumber_ = objc.registerName("setNumber:");
+late final _sel_setOriginatingPackageName_ = objc.registerName("setOriginatingPackageName:");
+late final _sel_setPackageSource_ = objc.registerName("setPackageSource:");
 late final _sel_setType_ = objc.registerName("setType:");
+late final _sel_setUpdateOwnerPackageName_ = objc.registerName("setUpdateOwnerPackageName:");
 late final _sel_type = objc.registerName("type");
+late final _sel_updateOwnerPackageName = objc.registerName("updateOwnerPackageName");
 typedef instancetype = ffi.Pointer<objc.ObjCObjectImpl>;
 typedef Dartinstancetype = objc.ObjCObject;

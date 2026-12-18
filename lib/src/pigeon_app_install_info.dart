@@ -42,6 +42,12 @@ class PigeonAppInstallInfo extends AppInstallInfoPlatform {
         lastUpdateDate: DateTime.fromMillisecondsSinceEpoch(native.lastUpdateDateEpochMs),
         installSource: _mapInstallSource(native.installSource),
         installerPackageName: native.installerPackageName,
+        initiatingPackageName: native.initiatingPackageName,
+        originatingPackageName: native.originatingPackageName,
+        updateOwnerPackageName: native.updateOwnerPackageName,
+        packageSource: native.packageSource == null
+            ? null
+            : _mapPackageSource(native.packageSource!),
       );
     } on AppInstallInfoException {
       rethrow;
@@ -58,12 +64,26 @@ class PigeonAppInstallInfo extends AppInstallInfoPlatform {
       NativeInstallSource.amazonAppStore => InstallSource.amazonAppStore,
       NativeInstallSource.galaxyStore => InstallSource.galaxyStore,
       NativeInstallSource.huaweiAppGallery => InstallSource.huaweiAppGallery,
+      NativeInstallSource.fDroid => InstallSource.fDroid,
+      NativeInstallSource.xiaomiGetApps => InstallSource.xiaomiGetApps,
+      NativeInstallSource.oppoAppMarket => InstallSource.oppoAppMarket,
+      NativeInstallSource.vivoAppStore => InstallSource.vivoAppStore,
       NativeInstallSource.appStore => InstallSource.appStore,
       NativeInstallSource.macAppStore => InstallSource.macAppStore,
       NativeInstallSource.testFlight => InstallSource.testFlight,
       NativeInstallSource.sideloaded => InstallSource.sideloaded,
       NativeInstallSource.simulator => InstallSource.simulator,
       NativeInstallSource.unknown => InstallSource.unknown,
+    };
+  }
+
+  PackageSource _mapPackageSource(NativePackageSource source) {
+    return switch (source) {
+      NativePackageSource.unspecified => PackageSource.unspecified,
+      NativePackageSource.other => PackageSource.other,
+      NativePackageSource.store => PackageSource.store,
+      NativePackageSource.localFile => PackageSource.localFile,
+      NativePackageSource.downloadedFile => PackageSource.downloadedFile,
     };
   }
 }

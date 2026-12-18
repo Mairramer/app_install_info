@@ -1,3 +1,11 @@
+## 0.2.0
+
+* Expanded Android `InstallSourceInfo` metadata with `initiatingPackageName`, `originatingPackageName` (API 30+), `packageSource` (API 33+), and `updateOwnerPackageName` (API 34+).
+* Added `InstallSource` entries for `fDroid`, `xiaomiGetApps`, `oppoAppMarket`, and `vivoAppStore`, and mapped system package installers (`com.android.packageinstaller`, `com.google.android.packageinstaller`) to `InstallSource.sideloaded`.
+* Added `PackageSource` enum exported from `app_install_info.dart`.
+* Added `AppInstallInfo` helpers: `timeSinceLastUpdate`, `isInstalledForAtLeast`, `isUpdatedWithin`, `isFromAlternativeStore`, `toJson`, and `AppInstallInfo.fromJson`.
+* Added a 5-second tolerance to `hasBeenUpdated` to avoid false positives on fresh iOS/macOS installs.
+
 ## 0.1.0
 
 * Initial release of `app_install_info`.

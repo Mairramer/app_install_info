@@ -14,21 +14,17 @@ void main() async {
         'dev.mveloso.app_install_info.AppInstallInfoHostApiRegistrar',
         'dev.mveloso.app_install_info.NativeInstallInfo',
         'dev.mveloso.app_install_info.NativeInstallSource',
+        'dev.mveloso.app_install_info.NativePackageSource',
       ],
-      androidSdk: AndroidSdk(
-        addGradleDeps: true,
-        androidExample: Uri.directory('./example/'),
-      ),
+      androidSdk: AndroidSdk(addGradleDeps: true, androidExample: Uri.directory('./example/')),
       backend: SummarizerBackend.asm,
       classPath: [Uri.directory('build/app/tmp/kotlin-classes/release')],
-
     ),
     output: Output(
       dart: DartOutput(
         path: Uri.file('lib/src/messages.g.jni.dart'),
         structure: OutputStructure.singleFile,
       ),
-
     ),
   );
   await generator.generate();
