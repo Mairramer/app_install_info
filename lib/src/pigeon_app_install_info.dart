@@ -71,8 +71,12 @@ class PigeonAppInstallInfo extends AppInstallInfoPlatform {
       NativeInstallSource.appStore => InstallSource.appStore,
       NativeInstallSource.macAppStore => InstallSource.macAppStore,
       NativeInstallSource.testFlight => InstallSource.testFlight,
+      NativeInstallSource.adHoc => InstallSource.adHoc,
+      NativeInstallSource.enterprise => InstallSource.enterprise,
+      NativeInstallSource.debug => InstallSource.debug,
       NativeInstallSource.sideloaded => InstallSource.sideloaded,
       NativeInstallSource.simulator => InstallSource.simulator,
+      NativeInstallSource.emulator => InstallSource.emulator,
       NativeInstallSource.unknown => InstallSource.unknown,
     };
   }

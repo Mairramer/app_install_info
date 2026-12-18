@@ -550,9 +550,13 @@ enum NativeInstallSource {
   NativeInstallSourceAppStore(8),
   NativeInstallSourceMacAppStore(9),
   NativeInstallSourceTestFlight(10),
-  NativeInstallSourceSideloaded(11),
-  NativeInstallSourceSimulator(12),
-  NativeInstallSourceUnknown(13);
+  NativeInstallSourceAdHoc(11),
+  NativeInstallSourceEnterprise(12),
+  NativeInstallSourceDebug(13),
+  NativeInstallSourceSideloaded(14),
+  NativeInstallSourceSimulator(15),
+  NativeInstallSourceEmulator(16),
+  NativeInstallSourceUnknown(17);
 
   final int value;
   const NativeInstallSource(this.value);
@@ -569,9 +573,13 @@ enum NativeInstallSource {
     8 => NativeInstallSourceAppStore,
     9 => NativeInstallSourceMacAppStore,
     10 => NativeInstallSourceTestFlight,
-    11 => NativeInstallSourceSideloaded,
-    12 => NativeInstallSourceSimulator,
-    13 => NativeInstallSourceUnknown,
+    11 => NativeInstallSourceAdHoc,
+    12 => NativeInstallSourceEnterprise,
+    13 => NativeInstallSourceDebug,
+    14 => NativeInstallSourceSideloaded,
+    15 => NativeInstallSourceSimulator,
+    16 => NativeInstallSourceEmulator,
+    17 => NativeInstallSourceUnknown,
     _ => throw ArgumentError('Unknown value for NativeInstallSource: $value'),
   };
 }

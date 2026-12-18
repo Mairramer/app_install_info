@@ -30,6 +30,8 @@ print(info.isInstalledForAtLeast(const Duration(days: 7)));
 print(info.isUpdatedWithin(const Duration(days: 1)));
 print(info.isFromOfficialStore);     // true for Play Store, App Store, or Mac App Store
 print(info.isFromAlternativeStore);  // true for Amazon, Galaxy, Huawei, F-Droid, Xiaomi, OPPO, Vivo
+print(info.isVirtualDevice);         // true for iOS Simulator or Android Emulator
+print(info.isDebug);                 // true for debug builds detected on iOS / macOS
 print(info.hasBeenUpdated);          // true if lastUpdateDate > installDate (+5s tolerance)
 print(info.toJson());                // JSON-compatible Map<String, Object?>
 ```

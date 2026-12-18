@@ -442,9 +442,13 @@ typedef SWIFT_ENUM(NSInteger, NativeInstallSource, closed) {
   NativeInstallSourceAppStore = 8,
   NativeInstallSourceMacAppStore = 9,
   NativeInstallSourceTestFlight = 10,
-  NativeInstallSourceSideloaded = 11,
-  NativeInstallSourceSimulator = 12,
-  NativeInstallSourceUnknown = 13,
+  NativeInstallSourceAdHoc = 11,
+  NativeInstallSourceEnterprise = 12,
+  NativeInstallSourceDebug = 13,
+  NativeInstallSourceSideloaded = 14,
+  NativeInstallSourceSimulator = 15,
+  NativeInstallSourceEmulator = 16,
+  NativeInstallSourceUnknown = 17,
 };
 
 typedef SWIFT_ENUM(NSInteger, NativePackageSource, closed) {

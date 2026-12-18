@@ -275,9 +275,13 @@ enum class NativeInstallSource(val raw: Int) {
   APP_STORE(8),
   MAC_APP_STORE(9),
   TEST_FLIGHT(10),
-  SIDELOADED(11),
-  SIMULATOR(12),
-  UNKNOWN(13);
+  AD_HOC(11),
+  ENTERPRISE(12),
+  DEBUG(13),
+  SIDELOADED(14),
+  SIMULATOR(15),
+  EMULATOR(16),
+  UNKNOWN(17);
 
   @Keep
   companion object {

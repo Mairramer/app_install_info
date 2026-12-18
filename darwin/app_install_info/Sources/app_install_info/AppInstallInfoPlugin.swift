@@ -81,28 +81,84 @@ public class AppInstallInfoPlugin: NSObject, FlutterPlugin, AppInstallInfoHostAp
         #if targetEnvironment(simulator)
             return .simulator
         #else
-            guard let receiptURL = Bundle.main.appStoreReceiptURL else {
+            if let receiptURL = Bundle.main.appStoreReceiptURL {
+                if receiptURL.lastPathComponent == "sandboxReceipt" {
+                    #if DEBUG
+                        return .debug
+                    #else
+                        return .testFlight
+                    #endif
+                }
+
+                if FileManager.default.fileExists(atPath: receiptURL.path) {
+                    #if os(macOS)
+                        return .macAppStore
+                    #else
+                        return .appStore
+                    #endif
+                }
+            }
+
+            if let profileSource = detectMobileProvisionSource() {
+                return profileSource
+            }
+
+            #if DEBUG
+                return .debug
+            #else
                 return .sideloaded
-            }
-
-            if receiptURL.lastPathComponent == "sandboxReceipt" {
-                #if DEBUG
-                    return .sideloaded
-                #else
-                    return .testFlight
-                #endif
-            }
-
-            if FileManager.default.fileExists(atPath: receiptURL.path) {
-                #if os(macOS)
-                    return .macAppStore
-                #else
-                    return .appStore
-                #endif
-            }
-
-            return .sideloaded
+            #endif
         #endif
+    }
+
+    private func detectMobileProvisionSource() -> NativeInstallSource? {
+        #if os(macOS)
+            let profileURL = Bundle.main.bundleURL
+                .appendingPathComponent("Contents")
+                .appendingPathComponent("embedded.mobileprovision")
+        #else
+            guard let profileURL = Bundle.main.url(
+                forResource: "embedded",
+                withExtension: "mobileprovision"
+            ) else {
+                return nil
+            }
+        #endif
+
+        guard let data = try? Data(contentsOf: profileURL),
+            let content = String(data: data, encoding: .isoLatin1),
+            let startRange = content.range(of: "<?xml"),
+            let endRange = content.range(of: "</plist>")
+        else {
+            return nil
+        }
+
+        let plistString = String(content[startRange.lowerBound..<endRange.upperBound])
+        guard let plistData = plistString.data(using: .utf8),
+            let plist = try? PropertyListSerialization.propertyList(
+                from: plistData,
+                options: [],
+                format: nil
+            ) as? [String: Any]
+        else {
+            return nil
+        }
+
+        if let entitlements = plist["Entitlements"] as? [String: Any],
+            entitlements["get-task-allow"] as? Bool == true
+        {
+            return .debug
+        }
+
+        if plist["ProvisionsAllDevices"] as? Bool == true {
+            return .enterprise
+        }
+
+        if let devices = plist["ProvisionedDevices"] as? [String], !devices.isEmpty {
+            return .adHoc
+        }
+
+        return nil
     }
 }
 

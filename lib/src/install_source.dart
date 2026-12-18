@@ -33,12 +33,24 @@ enum InstallSource {
   /// Installed via Apple TestFlight (iOS / macOS).
   testFlight,
 
-  /// Installed directly outside an official store (e.g. APK sideload,
-  /// Xcode debug build, ad-hoc, enterprise, or direct macOS distribution).
+  /// Installed via Apple Ad-Hoc distribution (iOS / macOS).
+  adHoc,
+
+  /// Installed via Apple Enterprise distribution (iOS / macOS).
+  enterprise,
+
+  /// Running a debug build (detected on iOS / macOS).
+  debug,
+
+  /// Installed directly outside an official store (e.g. APK sideload or
+  /// direct macOS distribution).
   sideloaded,
 
   /// Running inside an iOS Simulator.
   simulator,
+
+  /// Running inside an Android Emulator without a store installer.
+  emulator,
 
   /// Installed from an unrecognized installer package or unknown source.
   unknown;
@@ -57,6 +69,10 @@ enum InstallSource {
       this == xiaomiGetApps ||
       this == oppoAppMarket ||
       this == vivoAppStore;
+
+  /// Whether the app is running inside a virtual device ([simulator] or
+  /// [emulator]).
+  bool get isVirtualDevice => this == simulator || this == emulator;
 }
 
 /// High-level source category reported by Android's

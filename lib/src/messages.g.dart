@@ -111,8 +111,12 @@ enum NativeInstallSource {
   appStore,
   macAppStore,
   testFlight,
+  adHoc,
+  enterprise,
+  debug,
   sideloaded,
   simulator,
+  emulator,
   unknown,
 }
 

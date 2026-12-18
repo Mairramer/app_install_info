@@ -108,9 +108,19 @@ class AppInstallInfoPlugin : FlutterPlugin, AppInstallInfoHostApi {
         }
     }
 
-    internal fun mapInstallSource(installerPackageName: String?): NativeInstallSource {
-        if (installerPackageName.isNullOrEmpty()) {
-            return NativeInstallSource.SIDELOADED
+    internal fun mapInstallSource(
+        installerPackageName: String?,
+        isEmulatorDevice: Boolean = isEmulator(),
+    ): NativeInstallSource {
+        if (installerPackageName.isNullOrEmpty() ||
+            installerPackageName == "com.android.packageinstaller" ||
+            installerPackageName == "com.google.android.packageinstaller"
+        ) {
+            return if (isEmulatorDevice) {
+                NativeInstallSource.EMULATOR
+            } else {
+                NativeInstallSource.SIDELOADED
+            }
         }
         return when (installerPackageName) {
             "com.android.vending" -> NativeInstallSource.GOOGLE_PLAY
@@ -121,10 +131,30 @@ class AppInstallInfoPlugin : FlutterPlugin, AppInstallInfoHostApi {
             "com.xiaomi.mipicks", "com.xiaomi.market" -> NativeInstallSource.XIAOMI_GET_APPS
             "com.heytap.market" -> NativeInstallSource.OPPO_APP_MARKET
             "com.bbk.appstore" -> NativeInstallSource.VIVO_APP_STORE
-            "com.android.packageinstaller",
-            "com.google.android.packageinstaller",
-            -> NativeInstallSource.SIDELOADED
             else -> NativeInstallSource.UNKNOWN
         }
+    }
+
+    internal fun isEmulator(): Boolean {
+        val fingerprint = Build.FINGERPRINT ?: ""
+        val model = Build.MODEL ?: ""
+        val manufacturer = Build.MANUFACTURER ?: ""
+        val brand = Build.BRAND ?: ""
+        val device = Build.DEVICE ?: ""
+        val product = Build.PRODUCT ?: ""
+        val hardware = Build.HARDWARE ?: ""
+
+        return fingerprint.startsWith("generic") ||
+            fingerprint.startsWith("unknown") ||
+            model.contains("google_sdk") ||
+            model.contains("Emulator") ||
+            model.contains("Android SDK built for x86") ||
+            manufacturer.contains("Genymotion") ||
+            (brand.startsWith("generic") && device.startsWith("generic")) ||
+            product == "google_sdk" ||
+            product.contains("sdk_gphone") ||
+            product.contains("emulator") ||
+            hardware.contains("goldfish") ||
+            hardware.contains("ranchu")
     }
 }

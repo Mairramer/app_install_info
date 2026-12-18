@@ -390,9 +390,13 @@ fileprivate enum PigeonEngineKeys {
   case appStore = 8
   case macAppStore = 9
   case testFlight = 10
-  case sideloaded = 11
-  case simulator = 12
-  case unknown = 13
+  case adHoc = 11
+  case enterprise = 12
+  case debug = 13
+  case sideloaded = 14
+  case simulator = 15
+  case emulator = 16
+  case unknown = 17
 }
 
 @objc enum NativePackageSource: Int, CaseIterable {

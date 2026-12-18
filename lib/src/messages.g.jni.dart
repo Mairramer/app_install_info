@@ -1683,6 +1683,36 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   static NativeInstallSource get TEST_FLIGHT =>
       _id_TEST_FLIGHT.get(_class, NativeInstallSource.type) as NativeInstallSource;
 
+  static final _id_AD_HOC = _class.staticFieldId(
+    r'AD_HOC',
+    r'Ldev/mveloso/app_install_info/NativeInstallSource;',
+  );
+
+  /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource AD_HOC`
+  /// The returned object must be released after use, by calling the [release] method.
+  static NativeInstallSource get AD_HOC =>
+      _id_AD_HOC.get(_class, NativeInstallSource.type) as NativeInstallSource;
+
+  static final _id_ENTERPRISE = _class.staticFieldId(
+    r'ENTERPRISE',
+    r'Ldev/mveloso/app_install_info/NativeInstallSource;',
+  );
+
+  /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource ENTERPRISE`
+  /// The returned object must be released after use, by calling the [release] method.
+  static NativeInstallSource get ENTERPRISE =>
+      _id_ENTERPRISE.get(_class, NativeInstallSource.type) as NativeInstallSource;
+
+  static final _id_DEBUG = _class.staticFieldId(
+    r'DEBUG',
+    r'Ldev/mveloso/app_install_info/NativeInstallSource;',
+  );
+
+  /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource DEBUG`
+  /// The returned object must be released after use, by calling the [release] method.
+  static NativeInstallSource get DEBUG =>
+      _id_DEBUG.get(_class, NativeInstallSource.type) as NativeInstallSource;
+
   static final _id_SIDELOADED = _class.staticFieldId(
     r'SIDELOADED',
     r'Ldev/mveloso/app_install_info/NativeInstallSource;',
@@ -1702,6 +1732,16 @@ extension type NativeInstallSource._(jni$_.JObject _$this) implements Enum {
   /// The returned object must be released after use, by calling the [release] method.
   static NativeInstallSource get SIMULATOR =>
       _id_SIMULATOR.get(_class, NativeInstallSource.type) as NativeInstallSource;
+
+  static final _id_EMULATOR = _class.staticFieldId(
+    r'EMULATOR',
+    r'Ldev/mveloso/app_install_info/NativeInstallSource;',
+  );
+
+  /// from: `static public final dev.mveloso.app_install_info.NativeInstallSource EMULATOR`
+  /// The returned object must be released after use, by calling the [release] method.
+  static NativeInstallSource get EMULATOR =>
+      _id_EMULATOR.get(_class, NativeInstallSource.type) as NativeInstallSource;
 
   static final _id_UNKNOWN = _class.staticFieldId(
     r'UNKNOWN',

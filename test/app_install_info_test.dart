@@ -234,5 +234,28 @@ void main() {
       expect(restored, equals(original));
       expect(restored.hashCode, equals(original.hashCode));
     });
+
+    test('isVirtualDevice and isDebug classify sources accurately', () {
+      expect(InstallSource.simulator.isVirtualDevice, isTrue);
+      expect(InstallSource.emulator.isVirtualDevice, isTrue);
+      expect(InstallSource.googlePlay.isVirtualDevice, isFalse);
+      expect(InstallSource.adHoc.isOfficialStore, isFalse);
+      expect(InstallSource.enterprise.isOfficialStore, isFalse);
+      expect(InstallSource.debug.isOfficialStore, isFalse);
+
+      final emulatorInfo = AppInstallInfo(
+        installDate: DateTime.utc(2026),
+        lastUpdateDate: DateTime.utc(2026),
+        installSource: InstallSource.emulator,
+      );
+      final debugInfo = AppInstallInfo(
+        installDate: DateTime.utc(2026),
+        lastUpdateDate: DateTime.utc(2026),
+        installSource: InstallSource.debug,
+      );
+      expect(emulatorInfo.isVirtualDevice, isTrue);
+      expect(debugInfo.isDebug, isTrue);
+      expect(debugInfo.isVirtualDevice, isFalse);
+    });
   });
 }

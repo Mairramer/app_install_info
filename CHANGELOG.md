@@ -1,3 +1,9 @@
+## Unreleased
+
+* Added Android emulator detection (`InstallSource.emulator`) when running sideloaded on an emulator.
+* Added Apple provisioning profile inspection (`embedded.mobileprovision`) on iOS/macOS to detect `InstallSource.adHoc`, `InstallSource.enterprise`, and `InstallSource.debug`.
+* Added `InstallSource.isVirtualDevice`, `AppInstallInfo.isVirtualDevice`, and `AppInstallInfo.isDebug`.
+
 ## 0.2.0
 
 * Expanded Android `InstallSourceInfo` metadata with `initiatingPackageName`, `originatingPackageName` (API 30+), `packageSource` (API 33+), and `updateOwnerPackageName` (API 34+).

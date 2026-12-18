@@ -172,6 +172,13 @@ class AppInstallInfo {
   /// Whether the app was sideloaded outside an official store.
   bool get isSideloaded => installSource == InstallSource.sideloaded;
 
+  /// Whether the app is running inside a virtual device (iOS Simulator or
+  /// Android Emulator).
+  bool get isVirtualDevice => installSource.isVirtualDevice;
+
+  /// Whether the app is a debug build (detected on iOS / macOS).
+  bool get isDebug => installSource == InstallSource.debug;
+
   /// Serializes this [AppInstallInfo] into a JSON-compatible map.
   Map<String, Object?> toJson() => {
     'installDateEpochMs': installDate.millisecondsSinceEpoch,
