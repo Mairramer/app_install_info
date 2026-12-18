@@ -3,7 +3,7 @@ description: >-
   Flutter plugin to retrieve app installation date, last update date, and
   install source (Play Store, App Store, TestFlight, sideload) via Pigeon
   native interop (FFI & JNI).
-version: 0.1.0
+version: 0.2.0
 homepage: https://github.com/Mairramer/app_install_info
 repository: https://github.com/Mairramer/app_install_info
 issue_tracker: https://github.com/Mairramer/app_install_info/issues
